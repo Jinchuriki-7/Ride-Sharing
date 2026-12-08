@@ -1,137 +1,177 @@
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 
 /**
- * RideSharingSystem coordinates operations:
- * - Registering and viewing passengers
- * - Managing available vehicles and drivers
- * - Booking rides and computing fares
- * - Storing and viewing ride history
- * - Calculating total earnings
+ * RideSharingSystem coordinates all operations:
+ * - Collection Framework (Concept 13): ArrayList, HashMap, HashSet
+ * - Aggregation (Concept 9): Uses Fleet
+ * - Dependency (Concept 11): Uses NotificationService & ReceiptPrinter via method parameters
+ * - Exception Handling (Concept 12): Throws custom checked exceptions
  */
 public class RideSharingSystem {
-    private ArrayList<Passenger> passengers;
-    private ArrayList<Ride> rideHistory;
-    private ArrayList<Vehicle> availableVehicles;
+    // Collection Framework (Concept 13)
+    private ArrayList<Ride> rideHistory;              // ArrayList for ordered ride history
+    private HashMap<String, Passenger> passengerMap;  // HashMap for fast O(1) passenger lookup by ID
+    private HashSet<String> visitedDestinations;      // HashSet for unique destinations
+    private HashSet<String> validPromoCodes;          // HashSet for unique active promo codes
+
+    private Fleet fleet;                              // Aggregation
     private int nextRideNumber = 1001;
 
-    // Constructor initializes lists and default available vehicles with drivers
+    // Constructor initializes collections and Fleet
     public RideSharingSystem() {
-        passengers = new ArrayList<>();
         rideHistory = new ArrayList<>();
-        availableVehicles = new ArrayList<>();
+        passengerMap = new HashMap<>();
+        visitedDestinations = new HashSet<>();
+        validPromoCodes = new HashSet<>();
+        fleet = new Fleet("Mini Uber / Pathao Fleet");
 
-        initializeDefaultVehicles();
+        initializeDefaultData();
     }
 
-    // Set up default vehicles with drivers for instant booking
-    private void initializeDefaultVehicles() {
-        Driver driver1 = new Driver("D-101", "Rahim Uddin", "01711000001");
-        Driver driver2 = new Driver("D-102", "Karim Hossain", "01812000002");
-        Driver driver3 = new Driver("D-103", "Salam Mia", "01913000003");
+    // Set up default drivers, vehicles, and promo codes
+    private void initializeDefaultData() {
+        // Drivers created independently (Aggregation)
+        Driver driver1 = new Driver("D-101", "Rahim Uddin", "01711000001", "DL-88101", 4.9);
+        Driver driver2 = new Driver("D-102", "Karim Hossain", "01812000002", "DL-88102", 4.7);
+        Driver driver3 = new Driver("D-103", "Salam Mia", "01913000003", "DL-88103", 4.8);
 
-        availableVehicles.add(new Bike("DHK-METRO-HA-1234", driver1));
-        availableVehicles.add(new Car("DHK-METRO-GA-5678", driver2));
-        availableVehicles.add(new CNG("DHK-METRO-THA-9012", driver3));
+        fleet.addDriver(driver1);
+        fleet.addDriver(driver2);
+        fleet.addDriver(driver3);
+
+        fleet.addVehicle(new Bike("DHK-METRO-HA-1234", driver1));
+        fleet.addVehicle(new Car("DHK-METRO-GA-5678", driver2));
+        fleet.addVehicle(new CNG("DHK-METRO-THA-9012", driver3));
+
+        // Active promo codes stored in HashSet
+        validPromoCodes.add("RIDE10");
+        validPromoCodes.add("SAVE20");
     }
 
     /**
-     * Registers a new passenger in the system.
-     * Throws IllegalArgumentException if ID already exists or fields are empty.
+     * Registers a new passenger in the HashMap.
+     * Throws InvalidRideException if ID already exists or fields are empty.
      */
-    public void registerPassenger(String passengerId, String name, String phoneNumber) throws IllegalArgumentException {
+    public void registerPassenger(String passengerId, String name, String phoneNumber) throws InvalidRideException {
         if (passengerId == null || passengerId.trim().isEmpty()) {
-            throw new IllegalArgumentException("Passenger ID cannot be empty.");
+            throw new InvalidRideException("Passenger ID cannot be empty.");
         }
         if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Passenger name cannot be empty.");
+            throw new InvalidRideException("Passenger name cannot be empty.");
         }
         if (phoneNumber == null || phoneNumber.trim().isEmpty()) {
-            throw new IllegalArgumentException("Phone number cannot be empty.");
+            throw new InvalidRideException("Phone number cannot be empty.");
         }
 
-        // Check for duplicate ID
-        for (Passenger p : passengers) {
-            if (p.getPassengerId().equalsIgnoreCase(passengerId.trim())) {
-                throw new IllegalArgumentException("Passenger ID already exists! Please use a unique ID.");
-            }
+        String normalizedId = passengerId.trim().toUpperCase();
+        if (passengerMap.containsKey(normalizedId)) {
+            throw new InvalidRideException("Passenger ID '" + passengerId.trim() + "' already exists!");
         }
 
         Passenger passenger = new Passenger(passengerId.trim(), name.trim(), phoneNumber.trim());
-        passengers.add(passenger);
-        System.out.println(" Passenger registered successfully: " + name + " (ID: " + passengerId + ")");
+        passengerMap.put(normalizedId, passenger);
+        System.out.println("Passenger registered successfully: " + name.trim() + " (ID: " + passengerId.trim() + ")");
     }
 
     /**
-     * Finds a passenger by ID.
+     * Finds a passenger by ID using HashMap.
+     * Throws PassengerNotFoundException if not found.
      */
-    public Passenger findPassengerById(String passengerId) {
-        for (Passenger p : passengers) {
-            if (p.getPassengerId().equalsIgnoreCase(passengerId.trim())) {
-                return p;
-            }
+    public Passenger findPassengerById(String passengerId) throws PassengerNotFoundException {
+        if (passengerId == null || passengerId.trim().isEmpty()) {
+            throw new PassengerNotFoundException("Passenger ID cannot be empty.");
         }
-        return null;
+        Passenger p = passengerMap.get(passengerId.trim().toUpperCase());
+        if (p == null) {
+            throw new PassengerNotFoundException("Passenger with ID '" + passengerId + "' not found. Please register first.");
+        }
+        return p;
     }
 
     /**
-     * Displays all registered passengers.
+     * Displays all registered passengers from HashMap.
      */
     public void viewPassengerInformation() {
-        System.out.println("\n--- Registered Passengers ---");
-        if (passengers.isEmpty()) {
+        System.out.println("\n--- Registered Passengers (Total: " + passengerMap.size() + ") ---");
+        if (passengerMap.isEmpty()) {
             System.out.println("No passengers registered yet.");
             return;
         }
-        for (int i = 0; i < passengers.size(); i++) {
-            System.out.print((i + 1) + ". ");
-            passengers.get(i).displayPassengerInfo();
+        int count = 1;
+        for (Passenger p : passengerMap.values()) {
+            System.out.print((count++) + ". ");
+            p.displayPassengerInfo();
         }
     }
 
     /**
-     * Displays all available vehicle types and details.
+     * Displays all available vehicles from Fleet.
      */
     public void viewAvailableVehicles() {
-        System.out.println("\n--- Available Vehicles ---");
-        for (int i = 0; i < availableVehicles.size(); i++) {
-            System.out.print("[" + (i + 1) + "] ");
-            availableVehicles.get(i).displayVehicleDetails();
-        }
+        fleet.displayAllVehicles();
     }
 
     /**
-     * Returns vehicle by index (1-based index).
+     * Displays all registered drivers from Fleet.
+     */
+    public void viewDrivers() {
+        fleet.displayAllDrivers();
+    }
+
+    /**
+     * Returns vehicle by 1-based index.
      */
     public Vehicle getVehicleByIndex(int index) throws IndexOutOfBoundsException {
-        if (index < 1 || index > availableVehicles.size()) {
-            throw new IndexOutOfBoundsException("Invalid vehicle selection option.");
-        }
-        return availableVehicles.get(index - 1);
+        return fleet.getVehicleByIndex(index);
     }
 
     /**
-     * Books a ride and records it in ride history.
+     * Books a ride, processes payment, sends notifications (Dependency), and prints receipt (Dependency).
      */
-    public Ride bookRide(Passenger passenger, Vehicle vehicle, String pickup, String destination, double distance)
-            throws IllegalArgumentException {
+    public Ride bookRide(Passenger passenger, Vehicle vehicle, String pickup, String destination,
+                         double distance, String promoCode, Payable paymentMethod,
+                         NotificationService notificationService, ReceiptPrinter receiptPrinter)
+            throws InvalidRideException, InvalidDistanceException, PaymentFailedException {
+
         if (passenger == null) {
-            throw new IllegalArgumentException("Passenger cannot be null for booking.");
+            throw new InvalidRideException("Passenger cannot be null for booking.");
         }
         if (vehicle == null) {
-            throw new IllegalArgumentException("Vehicle must be selected for booking.");
+            throw new InvalidRideException("Vehicle must be selected for booking.");
         }
         if (pickup == null || pickup.trim().isEmpty()) {
-            throw new IllegalArgumentException("Pickup location cannot be empty.");
+            throw new InvalidRideException("Pickup location cannot be empty.");
         }
         if (destination == null || destination.trim().isEmpty()) {
-            throw new IllegalArgumentException("Destination cannot be empty.");
+            throw new InvalidRideException("Destination cannot be empty.");
         }
         if (distance <= 0) {
-            throw new IllegalArgumentException("Distance must be greater than 0 KM.");
+            throw new InvalidDistanceException("Distance must be greater than 0 KM.");
         }
+
+        // Start vehicle engine (Composition: Vehicle -> Engine)
+        vehicle.getEngine().start();
+        vehicle.updateLocation(pickup.trim());
 
         // Polymorphic fare calculation
         double fare = vehicle.calculateFare(distance);
+
+        // Apply discount if promo code is valid and not yet used by this passenger
+        if (promoCode != null && !promoCode.trim().isEmpty()) {
+            String code = promoCode.trim().toUpperCase();
+            if (validPromoCodes.contains(code) && !passenger.hasUsedPromo(code)) {
+                fare = vehicle.applyDiscount(fare, code);
+                passenger.markPromoUsed(code);
+                System.out.println("[Promo Applied] Code '" + code + "' applied successfully!");
+            } else {
+                System.out.println("[Promo Notice] Invalid or already used promo code. Regular fare applied.");
+            }
+        }
+
+        // Process payment via Payable interface
+        paymentMethod.processPayment(fare);
 
         String rideId = "RIDE-" + (nextRideNumber++);
         Ride ride = new Ride(
@@ -143,15 +183,30 @@ public class RideSharingSystem {
                 pickup.trim(),
                 destination.trim(),
                 distance,
-                fare
+                fare,
+                paymentMethod.getPaymentMethod()
         );
 
+        // Update collections
         rideHistory.add(ride);
+        visitedDestinations.add(destination.trim());
+        vehicle.updateLocation(destination.trim());
+        vehicle.getEngine().stop();
+
+        // Dependency usage: NotificationService & ReceiptPrinter
+        if (notificationService != null) {
+            notificationService.sendBookingConfirmation(passenger, ride);
+            notificationService.sendDriverAlert(vehicle.getDriver(), ride);
+        }
+        if (receiptPrinter != null) {
+            receiptPrinter.printReceipt(ride);
+        }
+
         return ride;
     }
 
     /**
-     * Displays the complete history of booked rides.
+     * Displays the complete history of booked rides from ArrayList.
      */
     public void viewRideHistory() {
         System.out.println("\n--- Ride History ---");
@@ -159,14 +214,22 @@ public class RideSharingSystem {
             System.out.println("No rides booked yet.");
             return;
         }
-
         for (Ride ride : rideHistory) {
             ride.displayRideDetails();
         }
     }
 
     /**
-     * Calculates and displays total earnings from all completed rides.
+     * Displays unique visited destinations and active promo codes (HashSet).
+     */
+    public void viewSystemAnalytics() {
+        System.out.println("\n--- System Analytics (HashSet) ---");
+        System.out.println("Active Promo Codes   : " + validPromoCodes);
+        System.out.println("Unique Destinations  : " + (visitedDestinations.isEmpty() ? "None yet" : visitedDestinations));
+    }
+
+    /**
+     * Calculates total earnings from all completed rides.
      */
     public double calculateTotalEarnings() {
         double total = 0.0;
@@ -180,7 +243,7 @@ public class RideSharingSystem {
         return rideHistory.size();
     }
 
-    public ArrayList<Passenger> getPassengers() {
-        return passengers;
+    public boolean hasPassengers() {
+        return !passengerMap.isEmpty();
     }
 }

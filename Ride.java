@@ -1,30 +1,31 @@
 /**
  * Ride class stores details of an individual booked ride.
+ * Demonstrates Association (Concept 8) with Passenger & Driver,
+ * and Composition (Concept 10) with Route.
  */
 public class Ride {
     private String rideId;
-    private Passenger passenger;
-    private Driver driver;
+    private Passenger passenger;   // Association
+    private Driver driver;         // Association
     private String vehicleType;
     private String vehicleNumber;
-    private String pickupLocation;
-    private String destination;
-    private double distance;
+    private Route route;           // Composition: Ride owns its Route
     private double fare;
+    private String paymentMethod;
 
     // Constructor
     public Ride(String rideId, Passenger passenger, Driver driver, String vehicleType,
                 String vehicleNumber, String pickupLocation, String destination,
-                double distance, double fare) {
+                double distance, double fare, String paymentMethod) {
         this.rideId = rideId;
         this.passenger = passenger;
         this.driver = driver;
         this.vehicleType = vehicleType;
         this.vehicleNumber = vehicleNumber;
-        this.pickupLocation = pickupLocation;
-        this.destination = destination;
-        this.distance = distance;
+        // Composition: Route is instantiated inside Ride
+        this.route = new Route(pickupLocation, destination, distance);
         this.fare = fare;
+        this.paymentMethod = paymentMethod;
     }
 
     // Getters and Setters
@@ -68,28 +69,20 @@ public class Ride {
         this.vehicleNumber = vehicleNumber;
     }
 
-    public String getPickupLocation() {
-        return pickupLocation;
+    public Route getRoute() {
+        return route;
     }
 
-    public void setPickupLocation(String pickupLocation) {
-        this.pickupLocation = pickupLocation;
+    public String getPickupLocation() {
+        return route.getPickupLocation();
     }
 
     public String getDestination() {
-        return destination;
-    }
-
-    public void setDestination(String destination) {
-        this.destination = destination;
+        return route.getDestination();
     }
 
     public double getDistance() {
-        return distance;
-    }
-
-    public void setDistance(double distance) {
-        this.distance = distance;
+        return route.getDistance();
     }
 
     public double getFare() {
@@ -98,6 +91,14 @@ public class Ride {
 
     public void setFare(double fare) {
         this.fare = fare;
+    }
+
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
     }
 
     // Display formatted ride receipt/details
@@ -110,10 +111,11 @@ public class Ride {
         System.out.println("Vehicle Reg No   : " + vehicleNumber);
         System.out.println("Assigned Driver  : " + (driver != null ? driver.getName() : "N/A"));
         System.out.println("Driver Phone     : " + (driver != null ? driver.getPhoneNumber() : "N/A"));
-        System.out.println("Pickup Location  : " + pickupLocation);
-        System.out.println("Destination      : " + destination);
-        System.out.printf("Distance Traveled: %.2f KM%n", distance);
+        System.out.println("Pickup Location  : " + route.getPickupLocation());
+        System.out.println("Destination      : " + route.getDestination());
+        System.out.printf("Distance Traveled: %.2f KM%n", route.getDistance());
         System.out.printf("Total Fare       : %.2f BDT%n", fare);
+        System.out.println("Payment Method   : " + paymentMethod);
         System.out.println("----------------------------------------");
     }
 }

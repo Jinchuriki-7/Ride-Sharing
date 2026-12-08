@@ -1,22 +1,31 @@
 /**
- * Vehicle is an abstract base class demonstrating Abstraction in OOP.
- * Specific vehicle types (Bike, Car, CNG) inherit from this class.
+ * Vehicle is an abstract base class demonstrating Abstraction (Concept 6) and Interfaces (Concept 7).
+ * Demonstrates Composition (Concept 10) with Engine, Association (Concept 8) with Driver,
+ * and Polymorphism (Concept 5) via method overriding and method overloading.
  */
-public abstract class Vehicle {
+public abstract class Vehicle implements Trackable, Discountable {
     private String vehicleType;
     private String vehicleNumber;
     private double ratePerKm;
-    private Driver driver;
+    private Driver driver;       // Association: Vehicle is associated with a Driver
+    private Engine engine;       // Composition: Vehicle strictly owns its Engine
+    private String currentLocation;
 
     // Constructor
-    public Vehicle(String vehicleType, String vehicleNumber, double ratePerKm, Driver driver) {
+    public Vehicle(String vehicleType, String vehicleNumber, double ratePerKm, Driver driver, String engineType, int horsePower) {
         this.vehicleType = vehicleType;
         this.vehicleNumber = vehicleNumber;
         this.ratePerKm = ratePerKm;
         this.driver = driver;
+        this.engine = new Engine(engineType, horsePower); // Composition: created inside Vehicle
+        this.currentLocation = "Dhaka Hub";
+
+        if (driver != null) {
+            driver.setAssignedVehicle(this); // Bidirectional Association
+        }
     }
 
-    // Getters and Setters
+    // Getters and Setters (Encapsulation)
     public String getVehicleType() {
         return vehicleType;
     }
@@ -49,20 +58,50 @@ public abstract class Vehicle {
         this.driver = driver;
     }
 
+    public Engine getEngine() {
+        return engine;
+    }
+
+    // Trackable Interface implementation
+    @Override
+    public String getCurrentLocation() {
+        return currentLocation;
+    }
+
+    @Override
+    public void updateLocation(String newLocation) {
+        this.currentLocation = newLocation;
+    }
+
+    // Discountable Interface implementation
+    @Override
+    public double applyDiscount(double fare, String promoCode) {
+        if (promoCode != null && promoCode.equalsIgnoreCase("RIDE10")) {
+            return fare * 0.90; // 10% discount
+        } else if (promoCode != null && promoCode.equalsIgnoreCase("SAVE20")) {
+            return Math.max(0, fare - 20.0); // 20 BDT flat discount
+        }
+        return fare;
+    }
+
     /**
-     * Abstract method for calculating fare based on distance.
-     * Demonstrates Polymorphism as each subclass implements its own calculation.
-     *
-     * @param distance Distance traveled in kilometers.
-     * @return Total fare in BDT.
+     * Abstract method for calculating fare based on distance (Runtime Polymorphism).
      */
     public abstract double calculateFare(double distance);
 
-    // Display vehicle and assigned driver details
+    /**
+     * Overloaded method for calculating fare with surge multiplier (Compile-time Polymorphism).
+     */
+    public double calculateFare(double distance, double surgeMultiplier) {
+        return calculateFare(distance) * surgeMultiplier;
+    }
+
+    // Display vehicle, engine, and assigned driver details
     public void displayVehicleDetails() {
         System.out.println("Type: " + vehicleType +
                 " | Reg No: " + vehicleNumber +
                 " | Rate: " + ratePerKm + " BDT/KM" +
+                " | Engine: " + engine.getEngineSpecs() +
                 " | Driver: " + (driver != null ? driver.getName() + " (" + driver.getPhoneNumber() + ")" : "Not Assigned"));
     }
 }

@@ -1,22 +1,27 @@
 # Ride-Sharing / Cab Booking System (Mini Uber / Pathao)
 
-A console-based Ride-Sharing System developed in Java using core Object-Oriented Programming (OOP) concepts.
+A complete console-based Ride-Sharing System developed in Java demonstrating all core Object-Oriented Programming (OOP) principles, relationships, custom exception handling, and the Java Collection Framework.
 
-## Features
-- **Passenger Registration & View**: Register passengers with ID, Name, and Phone.
-- **Vehicle Fleet**: Choose between Bike (15 BDT/KM), Car (30 BDT/KM), and CNG (20 BDT/KM).
-- **Ride Booking**: Book rides with automatic driver assignment and fare calculation.
-- **Ride History & Total Earnings**: Track all completed rides and revenue.
-
-## OOP Concepts Implemented
-- **Abstraction**: Base abstract class Vehicle with abstract calculateFare(double distance).
-- **Inheritance**: Bike, Car, and CNG extend Vehicle.
-- **Polymorphism**: Dynamic fare calculation for each vehicle type.
-- **Encapsulation**: Private fields with getters and setters.
-- **Exception Handling**: Robust input validation and try-catch handling.
+## Concepts Implemented
+1. **Class & Object**: Modular design across 24+ classes (`Driver`, `Passenger`, `Vehicle`, `Bike`, `Car`, `CNG`, `Ride`, `Route`, `Engine`, `Fleet`, etc.).
+2. **Constructor**: Default, parameterized, overloaded, and copy constructors (`Driver`, `Passenger`, `Person`).
+3. **Encapsulation**: `private` fields with `public` getters/setters and validation.
+4. **Inheritance**: `Person` -> `Driver`, `Passenger`; `Vehicle` -> `Bike`, `Car`, `CNG`.
+5. **Polymorphism**: Method overriding (`calculateFare`, `displayRole`) and method overloading (`calculateFare(distance, surgeMultiplier)`).
+6. **Abstraction**: Abstract classes `Person` and `Vehicle`.
+7. **Interface**: `Payable`, `Trackable`, `Discountable` implemented by `CashPayment`, `DigitalPayment`, `Driver`, and `Vehicle`.
+8. **Association**: Bidirectional association between `Driver` and `Vehicle`, plus `Ride` with `Passenger` and `Driver`.
+9. **Aggregation**: `Fleet` holds `ArrayList<Vehicle>` and `ArrayList<Driver>` where objects can exist independently.
+10. **Composition**: `Vehicle` strictly owns `Engine`, and `Ride` strictly owns `Route`.
+11. **Dependency**: `RideSharingSystem` uses `NotificationService` and `ReceiptPrinter` via method parameters.
+12. **Exception Handling**: Custom checked exceptions (`InvalidRideException`, `InvalidDistanceException`, `PassengerNotFoundException`, `PaymentFailedException`) and `try-catch` blocks.
+13. **Collection Framework**:
+    - `ArrayList`: Stores `rideHistory`, `vehicles`, and `drivers`.
+    - `HashMap`: Maps passenger IDs to `Passenger` objects for fast lookup.
+    - `HashSet`: Tracks unique `visitedDestinations`, `validPromoCodes`, and `usedPromoCodes`.
 
 ## How to Run
-``bash
+```bash
 javac *.java
 java Main
-``
+```

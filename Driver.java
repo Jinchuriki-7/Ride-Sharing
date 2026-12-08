@@ -1,46 +1,101 @@
 /**
- * Driver class represents a driver in the ride-sharing system.
- * Follows encapsulation by keeping fields private with getters and setters.
+ * Driver class extends Person (Concept 4: Inheritance) and implements Trackable (Concept 7: Interface).
+ * Demonstrates Association (Concept 8) with Vehicle, and Constructor Overloading & Copy Constructor (Concept 2).
  */
-public class Driver {
-    private String driverId;
-    private String name;
-    private String phoneNumber;
+public class Driver extends Person implements Trackable {
+    private String licenseNumber;
+    private double rating;
+    private String currentLocation;
+    private Vehicle assignedVehicle; // Association: Driver is associated with a Vehicle
 
-    // Parameterized constructor
-    public Driver(String driverId, String name, String phoneNumber) {
-        this.driverId = driverId;
-        this.name = name;
-        this.phoneNumber = phoneNumber;
+    // Default Constructor
+    public Driver() {
+        super();
+        this.licenseNumber = "N/A";
+        this.rating = 5.0;
+        this.currentLocation = "Dhaka";
     }
 
-    // Getters and Setters
+    // Parameterized Constructor (3 args - keeps backward compatibility)
+    public Driver(String driverId, String name, String phoneNumber) {
+        super(driverId, name, phoneNumber);
+        this.licenseNumber = "DL-" + driverId;
+        this.rating = 4.8;
+        this.currentLocation = "Dhaka Central";
+    }
+
+    // Overloaded Parameterized Constructor (5 args)
+    public Driver(String driverId, String name, String phoneNumber, String licenseNumber, double rating) {
+        super(driverId, name, phoneNumber);
+        this.licenseNumber = licenseNumber;
+        this.rating = rating;
+        this.currentLocation = "Dhaka Central";
+    }
+
+    // Copy Constructor (Concept 2: Constructor)
+    public Driver(Driver other) {
+        super(other.getId(), other.getName(), other.getPhoneNumber());
+        this.licenseNumber = other.licenseNumber;
+        this.rating = other.rating;
+        this.currentLocation = other.currentLocation;
+        this.assignedVehicle = other.assignedVehicle;
+    }
+
+    // Backward-compatible getter/setter for driverId
     public String getDriverId() {
-        return driverId;
+        return getId();
     }
 
     public void setDriverId(String driverId) {
-        this.driverId = driverId;
+        setId(driverId);
     }
 
-    public String getName() {
-        return name;
+    public String getLicenseNumber() {
+        return licenseNumber;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setLicenseNumber(String licenseNumber) {
+        this.licenseNumber = licenseNumber;
     }
 
-    public String getPhoneNumber() {
-        return phoneNumber;
+    public double getRating() {
+        return rating;
     }
 
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
+    public void setRating(double rating) {
+        if (rating >= 1.0 && rating <= 5.0) {
+            this.rating = rating;
+        }
+    }
+
+    public Vehicle getAssignedVehicle() {
+        return assignedVehicle;
+    }
+
+    public void setAssignedVehicle(Vehicle assignedVehicle) {
+        this.assignedVehicle = assignedVehicle;
+    }
+
+    // Trackable Interface implementation
+    @Override
+    public String getCurrentLocation() {
+        return currentLocation;
+    }
+
+    @Override
+    public void updateLocation(String newLocation) {
+        this.currentLocation = newLocation;
+    }
+
+    // Polymorphic method overriding Person.displayRole()
+    @Override
+    public void displayRole() {
+        System.out.println("Role: Driver | License: " + licenseNumber + " | Rating: " + rating + "★");
     }
 
     // Display driver information
     public void displayDriverInfo() {
-        System.out.println("Driver ID: " + driverId + " | Name: " + name + " | Phone: " + phoneNumber);
+        System.out.println("Driver ID: " + getId() + " | Name: " + getName() +
+                " | Phone: " + getPhoneNumber() + " | Rating: " + rating + "★ | Location: " + currentLocation);
     }
 }

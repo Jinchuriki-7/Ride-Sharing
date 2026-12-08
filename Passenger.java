@@ -1,46 +1,53 @@
-/**
- * Passenger class represents a user/passenger in the ride-sharing system.
- * Follows encapsulation with private fields, getters, and setters.
- */
-public class Passenger {
-    private String passengerId;
-    private String name;
-    private String phoneNumber;
+import java.util.HashSet;
 
-    // Parameterized constructor
-    public Passenger(String passengerId, String name, String phoneNumber) {
-        this.passengerId = passengerId;
-        this.name = name;
-        this.phoneNumber = phoneNumber;
+/**
+ * Passenger class extends Person (Concept 4: Inheritance).
+ * Uses HashSet (Concept 13: Collection Framework) to track unique promo codes used.
+ */
+public class Passenger extends Person {
+    private HashSet<String> usedPromoCodes;
+
+    // Default Constructor (Concept 2: Constructor)
+    public Passenger() {
+        super();
+        this.usedPromoCodes = new HashSet<>();
     }
 
-    // Getters and Setters
+    // Parameterized Constructor
+    public Passenger(String passengerId, String name, String phoneNumber) {
+        super(passengerId, name, phoneNumber);
+        this.usedPromoCodes = new HashSet<>();
+    }
+
+    // Backward-compatible getter/setter for passengerId
     public String getPassengerId() {
-        return passengerId;
+        return getId();
     }
 
     public void setPassengerId(String passengerId) {
-        this.passengerId = passengerId;
+        setId(passengerId);
     }
 
-    public String getName() {
-        return name;
+    public HashSet<String> getUsedPromoCodes() {
+        return usedPromoCodes;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public boolean hasUsedPromo(String promoCode) {
+        return usedPromoCodes.contains(promoCode.toUpperCase());
     }
 
-    public String getPhoneNumber() {
-        return phoneNumber;
+    public void markPromoUsed(String promoCode) {
+        usedPromoCodes.add(promoCode.toUpperCase());
     }
 
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
+    // Polymorphic method overriding Person.displayRole()
+    @Override
+    public void displayRole() {
+        System.out.println("Role: Passenger | Used Promos: " + usedPromoCodes.size());
     }
 
     // Display passenger information
     public void displayPassengerInfo() {
-        System.out.println("Passenger ID: " + passengerId + " | Name: " + name + " | Phone: " + phoneNumber);
+        System.out.println("Passenger ID: " + getId() + " | Name: " + getName() + " | Phone: " + getPhoneNumber());
     }
 }
