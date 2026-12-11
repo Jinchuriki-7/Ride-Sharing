@@ -47,15 +47,19 @@ public class Fleet {
     }
 
     public void displayAllVehicles() {
-        System.out.println("\n--- " + fleetName + " Available Vehicles ---");
+        ConsoleUI.printSectionHeader(fleetName + " - AVAILABLE VEHICLES");
+        System.out.println(ConsoleUI.GRAY + "  #   | Type  | Reg No             | Rate          | Engine                    | Driver" + ConsoleUI.RESET);
+        System.out.println(ConsoleUI.GRAY + "  ----+-------+--------------------+---------------+---------------------------+-------------------------" + ConsoleUI.RESET);
         for (int i = 0; i < vehicles.size(); i++) {
-            System.out.print("[" + (i + 1) + "] ");
+            System.out.print("  " + ConsoleUI.BRIGHT_CYAN + "[" + (i + 1) + "]" + ConsoleUI.RESET + " | ");
             vehicles.get(i).displayVehicleDetails();
         }
     }
 
     public void displayAllDrivers() {
-        System.out.println("\n--- Registered Drivers ---");
+        ConsoleUI.printSectionHeader("REGISTERED DRIVERS");
+        System.out.println(ConsoleUI.GRAY + "  ID     | Name               | Phone         | Rating  | Location" + ConsoleUI.RESET);
+        System.out.println(ConsoleUI.GRAY + "  -------+--------------------+---------------+---------+-----------------" + ConsoleUI.RESET);
         for (Driver d : drivers) {
             d.displayDriverInfo();
         }

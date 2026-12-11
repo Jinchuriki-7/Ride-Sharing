@@ -90,12 +90,12 @@ public class Driver extends Person implements Trackable {
     // Polymorphic method overriding Person.displayRole()
     @Override
     public void displayRole() {
-        System.out.println("Role: Driver | License: " + licenseNumber + " | Rating: " + rating + "★");
+        System.out.println("Role: Driver | License: " + licenseNumber + " | Rating: " + rating + "/5.0");
     }
 
-    // Display driver information
+    // Display driver information in aligned format
     public void displayDriverInfo() {
-        System.out.println("Driver ID: " + getId() + " | Name: " + getName() +
-                " | Phone: " + getPhoneNumber() + " | Rating: " + rating + "★ | Location: " + currentLocation);
+        System.out.printf("  " + ConsoleUI.CYAN + "%-6s" + ConsoleUI.RESET + " | %-18s | %-13s | " + ConsoleUI.YELLOW + "%.1f/5.0" + ConsoleUI.RESET + " | %s%n",
+                getId(), getName(), getPhoneNumber(), rating, currentLocation);
     }
 }

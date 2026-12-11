@@ -98,10 +98,11 @@ public abstract class Vehicle implements Trackable, Discountable {
 
     // Display vehicle, engine, and assigned driver details
     public void displayVehicleDetails() {
-        System.out.println("Type: " + vehicleType +
-                " | Reg No: " + vehicleNumber +
-                " | Rate: " + ratePerKm + " BDT/KM" +
-                " | Engine: " + engine.getEngineSpecs() +
-                " | Driver: " + (driver != null ? driver.getName() + " (" + driver.getPhoneNumber() + ")" : "Not Assigned"));
+        System.out.printf(ConsoleUI.YELLOW + "%-5s" + ConsoleUI.RESET + " | %-18s | " + ConsoleUI.GREEN + "%6.2f BDT/KM" + ConsoleUI.RESET + " | %-25s | %s%n",
+                vehicleType,
+                vehicleNumber,
+                ratePerKm,
+                engine.getEngineSpecs(),
+                (driver != null ? driver.getName() + " (" + driver.getPhoneNumber() + ")" : "Not Assigned"));
     }
 }

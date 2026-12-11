@@ -101,21 +101,18 @@ public class Ride {
         this.paymentMethod = paymentMethod;
     }
 
-    // Display formatted ride receipt/details
+    // Display formatted ride receipt/details inside a clean box
     public void displayRideDetails() {
-        System.out.println("----------------------------------------");
-        System.out.println("Ride ID          : " + rideId);
-        System.out.println("Passenger Name   : " + (passenger != null ? passenger.getName() : "N/A"));
-        System.out.println("Passenger Phone  : " + (passenger != null ? passenger.getPhoneNumber() : "N/A"));
-        System.out.println("Vehicle Type     : " + vehicleType);
-        System.out.println("Vehicle Reg No   : " + vehicleNumber);
-        System.out.println("Assigned Driver  : " + (driver != null ? driver.getName() : "N/A"));
-        System.out.println("Driver Phone     : " + (driver != null ? driver.getPhoneNumber() : "N/A"));
-        System.out.println("Pickup Location  : " + route.getPickupLocation());
-        System.out.println("Destination      : " + route.getDestination());
-        System.out.printf("Distance Traveled: %.2f KM%n", route.getDistance());
-        System.out.printf("Total Fare       : %.2f BDT%n", fare);
-        System.out.println("Payment Method   : " + paymentMethod);
-        System.out.println("----------------------------------------");
+        System.out.println(ConsoleUI.CYAN + "+----------------------------------------------------------+" + ConsoleUI.RESET);
+        System.out.printf(ConsoleUI.CYAN + "|" + ConsoleUI.RESET + " Ride ID           : " + ConsoleUI.BOLD + ConsoleUI.WHITE + "%-36s" + ConsoleUI.RESET + ConsoleUI.CYAN + "|" + ConsoleUI.RESET + "%n", rideId);
+        System.out.printf(ConsoleUI.CYAN + "|" + ConsoleUI.RESET + " Passenger         : %-36s" + ConsoleUI.CYAN + "|" + ConsoleUI.RESET + "%n", (passenger != null ? passenger.getName() + " (" + passenger.getPhoneNumber() + ")" : "N/A"));
+        System.out.printf(ConsoleUI.CYAN + "|" + ConsoleUI.RESET + " Vehicle           : %-36s" + ConsoleUI.CYAN + "|" + ConsoleUI.RESET + "%n", vehicleType + " [" + vehicleNumber + "]");
+        System.out.printf(ConsoleUI.CYAN + "|" + ConsoleUI.RESET + " Assigned Driver   : %-36s" + ConsoleUI.CYAN + "|" + ConsoleUI.RESET + "%n", (driver != null ? driver.getName() + " (" + driver.getPhoneNumber() + ")" : "N/A"));
+        System.out.printf(ConsoleUI.CYAN + "|" + ConsoleUI.RESET + " Pickup Location   : %-36s" + ConsoleUI.CYAN + "|" + ConsoleUI.RESET + "%n", route.getPickupLocation());
+        System.out.printf(ConsoleUI.CYAN + "|" + ConsoleUI.RESET + " Destination       : %-36s" + ConsoleUI.CYAN + "|" + ConsoleUI.RESET + "%n", route.getDestination());
+        System.out.printf(ConsoleUI.CYAN + "|" + ConsoleUI.RESET + " Distance Traveled : %-36s" + ConsoleUI.CYAN + "|" + ConsoleUI.RESET + "%n", String.format("%.2f KM", route.getDistance()));
+        System.out.printf(ConsoleUI.CYAN + "|" + ConsoleUI.RESET + " Total Fare        : " + ConsoleUI.GREEN + ConsoleUI.BOLD + "%-36s" + ConsoleUI.RESET + ConsoleUI.CYAN + "|" + ConsoleUI.RESET + "%n", String.format("%.2f BDT", fare));
+        System.out.printf(ConsoleUI.CYAN + "|" + ConsoleUI.RESET + " Payment Method    : %-36s" + ConsoleUI.CYAN + "|" + ConsoleUI.RESET + "%n", paymentMethod);
+        System.out.println(ConsoleUI.CYAN + "+----------------------------------------------------------+" + ConsoleUI.RESET);
     }
 }

@@ -27,7 +27,7 @@ public class DigitalPayment implements Payable {
         if (accountNumber == null || accountNumber.trim().length() < 5) {
             throw new PaymentFailedException("Invalid " + providerName + " account number!");
         }
-        System.out.printf("[Payment] %.2f BDT paid via %s (%s).%n", amount, providerName, accountNumber);
+        ConsoleUI.printSuccess(String.format("%.2f BDT paid via %s (%s).", amount, providerName, accountNumber));
         return true;
     }
 

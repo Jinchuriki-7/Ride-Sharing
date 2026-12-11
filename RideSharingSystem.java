@@ -72,7 +72,7 @@ public class RideSharingSystem {
 
         Passenger passenger = new Passenger(passengerId.trim(), name.trim(), phoneNumber.trim());
         passengerMap.put(normalizedId, passenger);
-        System.out.println("Passenger registered successfully: " + name.trim() + " (ID: " + passengerId.trim() + ")");
+        ConsoleUI.printSuccess("Passenger registered successfully: " + name.trim() + " (ID: " + passengerId.trim() + ")");
     }
 
     /**
@@ -94,14 +94,16 @@ public class RideSharingSystem {
      * Displays all registered passengers from HashMap.
      */
     public void viewPassengerInformation() {
-        System.out.println("\n--- Registered Passengers (Total: " + passengerMap.size() + ") ---");
+        ConsoleUI.printSectionHeader("REGISTERED PASSENGERS (Total: " + passengerMap.size() + ")");
         if (passengerMap.isEmpty()) {
-            System.out.println("No passengers registered yet.");
+            ConsoleUI.printWarning("No passengers registered yet.");
             return;
         }
+        System.out.println(ConsoleUI.GRAY + "  #  | ID     | Name                 | Phone         | Promos" + ConsoleUI.RESET);
+        System.out.println(ConsoleUI.GRAY + "  ---+--------+----------------------+---------------+-------------" + ConsoleUI.RESET);
         int count = 1;
         for (Passenger p : passengerMap.values()) {
-            System.out.print((count++) + ". ");
+            System.out.printf("  %-2d | ", count++);
             p.displayPassengerInfo();
         }
     }
@@ -164,9 +166,9 @@ public class RideSharingSystem {
             if (validPromoCodes.contains(code) && !passenger.hasUsedPromo(code)) {
                 fare = vehicle.applyDiscount(fare, code);
                 passenger.markPromoUsed(code);
-                System.out.println("[Promo Applied] Code '" + code + "' applied successfully!");
+                ConsoleUI.printSuccess("Promo code '" + code + "' applied successfully!");
             } else {
-                System.out.println("[Promo Notice] Invalid or already used promo code. Regular fare applied.");
+                ConsoleUI.printWarning("Invalid or already used promo code. Regular fare applied.");
             }
         }
 
@@ -209,9 +211,9 @@ public class RideSharingSystem {
      * Displays the complete history of booked rides from ArrayList.
      */
     public void viewRideHistory() {
-        System.out.println("\n--- Ride History ---");
+        ConsoleUI.printSectionHeader("RIDE HISTORY (Total: " + rideHistory.size() + ")");
         if (rideHistory.isEmpty()) {
-            System.out.println("No rides booked yet.");
+            ConsoleUI.printWarning("No rides booked yet.");
             return;
         }
         for (Ride ride : rideHistory) {
@@ -223,9 +225,9 @@ public class RideSharingSystem {
      * Displays unique visited destinations and active promo codes (HashSet).
      */
     public void viewSystemAnalytics() {
-        System.out.println("\n--- System Analytics (HashSet) ---");
-        System.out.println("Active Promo Codes   : " + validPromoCodes);
-        System.out.println("Unique Destinations  : " + (visitedDestinations.isEmpty() ? "None yet" : visitedDestinations));
+        ConsoleUI.printSectionHeader("SYSTEM ANALYTICS (HashSet)");
+        System.out.println("  Active Promo Codes  : " + ConsoleUI.YELLOW + validPromoCodes + ConsoleUI.RESET);
+        System.out.println("  Unique Destinations : " + ConsoleUI.BRIGHT_CYAN + (visitedDestinations.isEmpty() ? "None yet" : visitedDestinations) + ConsoleUI.RESET);
     }
 
     /**

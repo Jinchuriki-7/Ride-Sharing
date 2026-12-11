@@ -8,8 +8,9 @@ public class ReceiptPrinter {
             System.out.println("[ReceiptPrinter] Cannot print receipt for null ride.");
             return;
         }
-        System.out.println("\n=========== OFFICIAL RIDE RECEIPT ===========");
+        System.out.println();
+        System.out.println(ConsoleUI.BRIGHT_CYAN + "=================[ OFFICIAL RIDE RECEIPT ]=================" + ConsoleUI.RESET);
         ride.displayRideDetails();
-        System.out.println("=============================================");
+        System.out.println(ConsoleUI.GRAY + "          Thank you for riding with Mini Uber!             " + ConsoleUI.RESET);
     }
 }

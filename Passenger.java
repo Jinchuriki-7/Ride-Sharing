@@ -46,8 +46,9 @@ public class Passenger extends Person {
         System.out.println("Role: Passenger | Used Promos: " + usedPromoCodes.size());
     }
 
-    // Display passenger information
+    // Display passenger information in aligned format
     public void displayPassengerInfo() {
-        System.out.println("Passenger ID: " + getId() + " | Name: " + getName() + " | Phone: " + getPhoneNumber());
+        System.out.printf(ConsoleUI.CYAN + "%-6s" + ConsoleUI.RESET + " | %-20s | %-13s | Promos Used: %d%n",
+                getId(), getName(), getPhoneNumber(), usedPromoCodes.size());
     }
 }
