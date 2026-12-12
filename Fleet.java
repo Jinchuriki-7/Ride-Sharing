@@ -48,8 +48,8 @@ public class Fleet {
 
     public void displayAllVehicles() {
         System.out.println("\n" + Main.BLUE + "+-- " + fleetName + " - AVAILABLE VEHICLES ----------+" + Main.RESET);
-        System.out.println("  #   | Type  | Reg No             | Rate          | Engine                    | Driver");
-        System.out.println("  ----+-------+--------------------+---------------+---------------------------+-------------------------");
+        System.out.println("  #   | Type  | Reg No             | Rate          | Engine                         | Driver");
+        System.out.println("  ----+-------+--------------------+---------------+--------------------------------+-------------------------");
         for (int i = 0; i < vehicles.size(); i++) {
             System.out.print("  " + Main.CYAN + "[" + (i + 1) + "]" + Main.RESET + " | ");
             vehicles.get(i).displayVehicleDetails();
