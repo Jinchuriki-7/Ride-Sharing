@@ -257,7 +257,7 @@ public class RideSharingSystem {
      * Books a ride, processes payment, sends notifications (Dependency), and prints receipt (Dependency).
      */
     public Ride bookRide(Passenger passenger, Vehicle vehicle, String pickup, String destination,
-                         double distance, String promoCode, Payable paymentMethod,
+                         double distance, boolean isPeakHour, String promoCode, Payable paymentMethod,
                          NotificationService notificationService, ReceiptPrinter receiptPrinter)
             throws InvalidRideException, InvalidDistanceException, PaymentFailedException {
 
@@ -281,8 +281,14 @@ public class RideSharingSystem {
         vehicle.getEngine().start();
         vehicle.updateLocation(pickup.trim());
 
-        // Polymorphic fare calculation
-        double fare = vehicle.calculateFare(distance);
+        // Polymorphic fare calculation (Method Overriding + Method Overloading for Peak Hour)
+        double fare;
+        if (isPeakHour) {
+            fare = vehicle.calculateFare(distance, 1.5);
+            System.out.println(Main.YELLOW + "[INFO] Peak Hour surge (1.5x) applied!" + Main.RESET);
+        } else {
+            fare = vehicle.calculateFare(distance);
+        }
 
         // Apply discount if promo code is valid and not yet used by this passenger
         if (promoCode != null && !promoCode.trim().isEmpty()) {
@@ -329,6 +335,24 @@ public class RideSharingSystem {
         }
 
         return ride;
+    }
+
+    /**
+     * Displays ride history for a specific passenger ID.
+     */
+    public void viewPassengerRideHistory(String passengerId) throws PassengerNotFoundException {
+        Passenger passenger = findPassengerById(passengerId);
+        System.out.println("\n" + Main.BLUE + "+-- RIDE HISTORY FOR: " + passenger.getName() + " (" + passenger.getId() + ") --+" + Main.RESET);
+        int count = 0;
+        for (Ride ride : rideHistory) {
+            if (ride.getPassenger() != null && ride.getPassenger().getId().equalsIgnoreCase(passenger.getId())) {
+                ride.displayRideDetails();
+                count++;
+            }
+        }
+        if (count == 0) {
+            System.out.println(Main.YELLOW + "[NOTICE] No rides booked by " + passenger.getName() + " yet." + Main.RESET);
+        }
     }
 
     /**

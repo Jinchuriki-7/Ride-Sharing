@@ -82,7 +82,7 @@ public class Main {
             System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[1]" + RESET + " Register as New Passenger                             " + CYAN + "|" + RESET);
             System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[2]" + RESET + " View Available Vehicles                               " + CYAN + "|" + RESET);
             System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[3]" + RESET + " Book a Ride                                           " + CYAN + "|" + RESET);
-            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[4]" + RESET + " View Ride History                                     " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[4]" + RESET + " View My Ride History                                  " + CYAN + "|" + RESET);
             System.out.println(CYAN + "|" + RESET + "  " + RED    + "[5]" + RESET + " Back to Main Portal                                   " + CYAN + "|" + RESET);
             System.out.println(CYAN + "+------------------------------------------------------------+" + RESET);
             System.out.print("Enter your choice (1-5): ");
@@ -102,7 +102,7 @@ public class Main {
                         handleBookRide(scanner, system, notificationService, receiptPrinter);
                         break;
                     case 4:
-                        system.viewRideHistory();
+                        handleViewMyRideHistory(scanner, system);
                         break;
                     case 5:
                         inUserMenu = false;
@@ -162,7 +162,7 @@ public class Main {
                         system.viewSystemAnalytics();
                         break;
                     case 4:
-                        system.viewRideHistory();
+                        handleViewMyRideHistory(scanner, system);
                         break;
                     case 5:
                         handleViewTotalEarnings(system);
@@ -243,6 +243,20 @@ public class Main {
     }
 
     /**
+     * Displays ride history filtered by a specific Passenger ID.
+     */
+    private static void handleViewMyRideHistory(Scanner scanner, RideSharingSystem system) {
+        System.out.println("\n" + BLUE + "+-- VIEW MY RIDE HISTORY -----------------------------------+" + RESET);
+        try {
+            System.out.print("  Enter Your Passenger ID: ");
+            String passengerId = scanner.nextLine();
+            system.viewPassengerRideHistory(passengerId);
+        } catch (PassengerNotFoundException e) {
+            System.out.println(RED + "[ERROR] " + e.getMessage() + RESET);
+        }
+    }
+
+    /**
      * Handles booking a ride with promo code, payment method, and custom exception
      * handling.
      */
@@ -282,6 +296,10 @@ public class Main {
             double distance = scanner.nextDouble();
             scanner.nextLine(); // Consume newline
 
+            System.out.print("  Is it Peak Hour (1.5x fare)? (y/n): ");
+            String peakInput = scanner.nextLine().trim();
+            boolean isPeakHour = peakInput.equalsIgnoreCase("y") || peakInput.equalsIgnoreCase("yes");
+
             System.out.print("  Promo Code (RIDE10 / SAVE20 or Enter to skip): ");
             String promoCode = scanner.nextLine();
 
@@ -305,7 +323,7 @@ public class Main {
             }
 
             // Step 5: Book Ride (Dependencies used internally)
-            system.bookRide(passenger, selectedVehicle, pickup, destination, distance,
+            system.bookRide(passenger, selectedVehicle, pickup, destination, distance, isPeakHour,
                     promoCode, paymentMethod, notificationService, receiptPrinter);
             System.out.println(GREEN + "[OK] Ride Booked Successfully!" + RESET);
 
