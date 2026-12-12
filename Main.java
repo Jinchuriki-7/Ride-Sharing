@@ -1,11 +1,13 @@
 import java.util.*;
 
 /**
- * Main class provides the console menu and handles user interaction.
+ * Main class provides the console menu with separate User and Admin sections.
  * Demonstrates Class & Object (Concept 1), Dependency (Concept 11),
  * and Exception Handling (Concept 12).
  */
 public class Main {
+    private static final String ADMIN_PASSWORD = "admin123";
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         RideSharingSystem system = new RideSharingSystem();
@@ -23,51 +25,30 @@ public class Main {
 
         while (running) {
             System.out.println();
-            System.out.println("+---------------------- MAIN MENU ---------------------------+");
-            System.out.println("|  [1] Register Passenger                                     |");
-            System.out.println("|  [2] View Passenger Information                             |");
-            System.out.println("|  [3] View Available Vehicles                                |");
-            System.out.println("|  [4] Book a Ride                                            |");
-            System.out.println("|  [5] View Ride History                                      |");
-            System.out.println("|  [6] View Total Earnings                                    |");
-            System.out.println("|  [7] View Drivers & Unique Destinations                     |");
-            System.out.println("|  [8] Exit                                                   |");
+            System.out.println("+-------------------- SELECT PORTAL -------------------------+");
+            System.out.println("|  [1] User / Passenger Section                              |");
+            System.out.println("|  [2] Admin Section                                         |");
+            System.out.println("|  [3] Exit                                                  |");
             System.out.println("+------------------------------------------------------------+");
-            System.out.print("Enter your choice (1-8): ");
+            System.out.print("Enter your choice (1-3): ");
 
             try {
-                int choice = scanner.nextInt();
+                int portalChoice = scanner.nextInt();
                 scanner.nextLine(); // Consume newline
 
-                switch (choice) {
+                switch (portalChoice) {
                     case 1:
-                        handleRegisterPassenger(scanner, system);
+                        runUserSection(scanner, system, notificationService, receiptPrinter);
                         break;
                     case 2:
-                        system.viewPassengerInformation();
+                        runAdminSection(scanner, system);
                         break;
                     case 3:
-                        system.viewAvailableVehicles();
-                        break;
-                    case 4:
-                        handleBookRide(scanner, system, notificationService, receiptPrinter);
-                        break;
-                    case 5:
-                        system.viewRideHistory();
-                        break;
-                    case 6:
-                        handleViewTotalEarnings(system);
-                        break;
-                    case 7:
-                        system.viewDrivers();
-                        system.viewSystemAnalytics();
-                        break;
-                    case 8:
                         System.out.println("[OK] Thank you for using Ride-Sharing System. Goodbye!");
                         running = false;
                         break;
                     default:
-                        System.out.println("[ERROR] Invalid choice! Please select an option between 1 and 8.");
+                        System.out.println("[ERROR] Invalid choice! Please select 1, 2, or 3.");
                 }
             } catch (InputMismatchException e) {
                 System.out.println("[ERROR] Invalid input! Please enter a valid numeric option.");
@@ -78,6 +59,116 @@ public class Main {
         }
 
         scanner.close();
+    }
+
+    /**
+     * User / Passenger Section menu and actions.
+     */
+    private static void runUserSection(Scanner scanner, RideSharingSystem system,
+                                       NotificationService notificationService, ReceiptPrinter receiptPrinter) {
+        boolean inUserMenu = true;
+
+        while (inUserMenu) {
+            System.out.println();
+            System.out.println("+------------------- USER / PASSENGER SECTION ---------------+");
+            System.out.println("|  [1] Register as New Passenger                             |");
+            System.out.println("|  [2] View Available Vehicles                               |");
+            System.out.println("|  [3] Book a Ride                                           |");
+            System.out.println("|  [4] View Ride History                                     |");
+            System.out.println("|  [5] Back to Main Portal                                   |");
+            System.out.println("+------------------------------------------------------------+");
+            System.out.print("Enter your choice (1-5): ");
+
+            try {
+                int choice = scanner.nextInt();
+                scanner.nextLine(); // Consume newline
+
+                switch (choice) {
+                    case 1:
+                        handleRegisterPassenger(scanner, system);
+                        break;
+                    case 2:
+                        system.viewAvailableVehicles();
+                        break;
+                    case 3:
+                        handleBookRide(scanner, system, notificationService, receiptPrinter);
+                        break;
+                    case 4:
+                        system.viewRideHistory();
+                        break;
+                    case 5:
+                        inUserMenu = false;
+                        break;
+                    default:
+                        System.out.println("[ERROR] Invalid choice! Please select an option between 1 and 5.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("[ERROR] Invalid input! Please enter a valid numeric option.");
+                scanner.nextLine();
+            }
+        }
+    }
+
+    /**
+     * Admin Section login and management menu.
+     */
+    private static void runAdminSection(Scanner scanner, RideSharingSystem system) {
+        System.out.println("\n+-- ADMIN LOGIN --------------------------------------------+");
+        System.out.print("  Enter Admin Password (Hint: admin123): ");
+        String password = scanner.nextLine();
+
+        if (!ADMIN_PASSWORD.equals(password.trim())) {
+            System.out.println("[ERROR] Wrong admin password! Access denied.");
+            return;
+        }
+
+        System.out.println("[OK] Admin login successful!");
+        boolean inAdminMenu = true;
+
+        while (inAdminMenu) {
+            System.out.println();
+            System.out.println("+---------------------- ADMIN SECTION -----------------------+");
+            System.out.println("|  [1] View All Registered Passengers                        |");
+            System.out.println("|  [2] View Available Vehicles                               |");
+            System.out.println("|  [3] View Drivers & Unique Destinations                    |");
+            System.out.println("|  [4] View All Ride History                                 |");
+            System.out.println("|  [5] View Total System Earnings                            |");
+            System.out.println("|  [6] Back to Main Portal                                   |");
+            System.out.println("+------------------------------------------------------------+");
+            System.out.print("Enter your choice (1-6): ");
+
+            try {
+                int choice = scanner.nextInt();
+                scanner.nextLine(); // Consume newline
+
+                switch (choice) {
+                    case 1:
+                        system.viewPassengerInformation();
+                        break;
+                    case 2:
+                        system.viewAvailableVehicles();
+                        break;
+                    case 3:
+                        system.viewDrivers();
+                        system.viewSystemAnalytics();
+                        break;
+                    case 4:
+                        system.viewRideHistory();
+                        break;
+                    case 5:
+                        handleViewTotalEarnings(system);
+                        break;
+                    case 6:
+                        inAdminMenu = false;
+                        break;
+                    default:
+                        System.out.println("[ERROR] Invalid choice! Please select an option between 1 and 6.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("[ERROR] Invalid input! Please enter a valid numeric option.");
+                scanner.nextLine();
+            }
+        }
     }
 
     /**
@@ -109,7 +200,7 @@ public class Main {
         System.out.println("\n+-- BOOK A RIDE --------------------------------------------+");
 
         if (!system.hasPassengers()) {
-            System.out.println("[NOTICE] No passengers registered yet! Please register a passenger first (Option 1).");
+            System.out.println("[NOTICE] No passengers registered yet! Please register a passenger first.");
             return;
         }
 
