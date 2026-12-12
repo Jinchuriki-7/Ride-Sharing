@@ -9,8 +9,8 @@ public class ReceiptPrinter {
             return;
         }
         System.out.println();
-        System.out.println("=================[ OFFICIAL RIDE RECEIPT ]=================");
+        System.out.println("\u001B[96m=================[ OFFICIAL RIDE RECEIPT ]=================\u001B[0m");
         ride.displayRideDetails();
-        System.out.println("          Thank you for riding with Mini Uber!             ");
+        System.out.println("\u001B[90m          Thank you for riding with Mini Uber!             \u001B[0m");
     }
 }
