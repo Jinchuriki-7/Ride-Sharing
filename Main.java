@@ -16,24 +16,24 @@ public class Main {
         boolean running = true;
 
         System.out.println();
-        System.out.println("\u001B[96m+============================================================+\u001B[0m");
-        System.out.println("\u001B[96m|\u001B[1m\u001B[97m        RIDE-SHARING / CAB BOOKING SYSTEM (MINI UBER)       \u001B[0m\u001B[96m|\u001B[0m");
-        System.out.println("\u001B[96m|\u001B[90m       Fast  |  Reliable  |  Bike  |  Car  |  CNG           \u001B[0m\u001B[96m|\u001B[0m");
-        System.out.println("\u001B[96m+============================================================+\u001B[0m");
+        System.out.println("+============================================================+");
+        System.out.println("|        RIDE-SHARING / CAB BOOKING SYSTEM (MINI UBER)       |");
+        System.out.println("|       Fast  |  Reliable  |  Bike  |  Car  |  CNG           |");
+        System.out.println("+============================================================+");
 
         while (running) {
             System.out.println();
-            System.out.println("\u001B[36m+---------------------- MAIN MENU ---------------------------+\u001B[0m");
-            System.out.println("\u001B[36m|\u001B[0m  \u001B[93m[1]\u001B[0m Register Passenger                                     \u001B[36m|\u001B[0m");
-            System.out.println("\u001B[36m|\u001B[0m  \u001B[93m[2]\u001B[0m View Passenger Information                             \u001B[36m|\u001B[0m");
-            System.out.println("\u001B[36m|\u001B[0m  \u001B[93m[3]\u001B[0m View Available Vehicles                                \u001B[36m|\u001B[0m");
-            System.out.println("\u001B[36m|\u001B[0m  \u001B[93m[4]\u001B[0m Book a Ride                                            \u001B[36m|\u001B[0m");
-            System.out.println("\u001B[36m|\u001B[0m  \u001B[93m[5]\u001B[0m View Ride History                                      \u001B[36m|\u001B[0m");
-            System.out.println("\u001B[36m|\u001B[0m  \u001B[93m[6]\u001B[0m View Total Earnings                                    \u001B[36m|\u001B[0m");
-            System.out.println("\u001B[36m|\u001B[0m  \u001B[93m[7]\u001B[0m View Drivers & Unique Destinations                     \u001B[36m|\u001B[0m");
-            System.out.println("\u001B[36m|\u001B[0m  \u001B[91m[8]\u001B[0m Exit                                                   \u001B[36m|\u001B[0m");
-            System.out.println("\u001B[36m+------------------------------------------------------------+\u001B[0m");
-            System.out.print("\u001B[1m\u001B[97mEnter your choice (1-8): \u001B[0m");
+            System.out.println("+---------------------- MAIN MENU ---------------------------+");
+            System.out.println("|  [1] Register Passenger                                     |");
+            System.out.println("|  [2] View Passenger Information                             |");
+            System.out.println("|  [3] View Available Vehicles                                |");
+            System.out.println("|  [4] Book a Ride                                            |");
+            System.out.println("|  [5] View Ride History                                      |");
+            System.out.println("|  [6] View Total Earnings                                    |");
+            System.out.println("|  [7] View Drivers & Unique Destinations                     |");
+            System.out.println("|  [8] Exit                                                   |");
+            System.out.println("+------------------------------------------------------------+");
+            System.out.print("Enter your choice (1-8): ");
 
             try {
                 int choice = scanner.nextInt();
@@ -63,17 +63,17 @@ public class Main {
                         system.viewSystemAnalytics();
                         break;
                     case 8:
-                        System.out.println("\u001B[92m[OK] Thank you for using Ride-Sharing System. Goodbye!\u001B[0m");
+                        System.out.println("[OK] Thank you for using Ride-Sharing System. Goodbye!");
                         running = false;
                         break;
                     default:
-                        System.out.println("\u001B[91m[ERROR] Invalid choice! Please select an option between 1 and 8.\u001B[0m");
+                        System.out.println("[ERROR] Invalid choice! Please select an option between 1 and 8.");
                 }
             } catch (InputMismatchException e) {
-                System.out.println("\u001B[91m[ERROR] Invalid input! Please enter a valid numeric option.\u001B[0m");
+                System.out.println("[ERROR] Invalid input! Please enter a valid numeric option.");
                 scanner.nextLine(); // Clear invalid input from buffer
             } catch (Exception e) {
-                System.out.println("\u001B[91m[ERROR] An unexpected error occurred: " + e.getMessage() + "\u001B[0m");
+                System.out.println("[ERROR] An unexpected error occurred: " + e.getMessage());
             }
         }
 
@@ -84,7 +84,7 @@ public class Main {
      * Handles passenger registration with custom exception handling.
      */
     private static void handleRegisterPassenger(Scanner scanner, RideSharingSystem system) {
-        System.out.println("\n\u001B[94m+-- \u001B[1m\u001B[97mREGISTER PASSENGER\u001B[0m\u001B[94m -------------------------------------+\u001B[0m");
+        System.out.println("\n+-- REGISTER PASSENGER -------------------------------------+");
         try {
             System.out.print("  Enter Passenger ID (e.g., P01): ");
             String id = scanner.nextLine();
@@ -97,7 +97,7 @@ public class Main {
 
             system.registerPassenger(id, name, phone);
         } catch (InvalidRideException e) {
-            System.out.println("\u001B[91m[ERROR] Registration Failed: " + e.getMessage() + "\u001B[0m");
+            System.out.println("[ERROR] Registration Failed: " + e.getMessage());
         }
     }
 
@@ -106,10 +106,10 @@ public class Main {
      */
     private static void handleBookRide(Scanner scanner, RideSharingSystem system,
                                        NotificationService notificationService, ReceiptPrinter receiptPrinter) {
-        System.out.println("\n\u001B[94m+-- \u001B[1m\u001B[97mBOOK A RIDE\u001B[0m\u001B[94m --------------------------------------------+\u001B[0m");
+        System.out.println("\n+-- BOOK A RIDE --------------------------------------------+");
 
         if (!system.hasPassengers()) {
-            System.out.println("\u001B[93m[NOTICE] No passengers registered yet! Please register a passenger first (Option 1).\u001B[0m");
+            System.out.println("[NOTICE] No passengers registered yet! Please register a passenger first (Option 1).");
             return;
         }
 
@@ -119,7 +119,7 @@ public class Main {
             String passengerId = scanner.nextLine();
             Passenger passenger = system.findPassengerById(passengerId);
 
-            System.out.println("\u001B[96m[INFO] Booking for: " + passenger.getName() + " (" + passenger.getPhoneNumber() + ")\u001B[0m");
+            System.out.println("[INFO] Booking for: " + passenger.getName() + " (" + passenger.getPhoneNumber() + ")");
 
             // Step 2: Choose Vehicle
             system.viewAvailableVehicles();
@@ -144,9 +144,9 @@ public class Main {
             String promoCode = scanner.nextLine();
 
             // Step 4: Payment Method (Payable Interface)
-            System.out.println("\n  \u001B[36mSelect Payment Method:\u001B[0m");
-            System.out.println("    \u001B[93m[1]\u001B[0m Cash");
-            System.out.println("    \u001B[93m[2]\u001B[0m Digital (bKash / Nagad / Card)");
+            System.out.println("\n  Select Payment Method:");
+            System.out.println("    [1] Cash");
+            System.out.println("    [2] Digital (bKash / Nagad / Card)");
             System.out.print("  Enter payment option (1-2): ");
             int paymentChoice = scanner.nextInt();
             scanner.nextLine(); // Consume newline
@@ -165,15 +165,15 @@ public class Main {
             // Step 5: Book Ride (Dependencies used internally)
             system.bookRide(passenger, selectedVehicle, pickup, destination, distance,
                     promoCode, paymentMethod, notificationService, receiptPrinter);
-            System.out.println("\u001B[92m[OK] Ride Booked Successfully!\u001B[0m");
+            System.out.println("[OK] Ride Booked Successfully!");
 
         } catch (InputMismatchException e) {
-            System.out.println("\u001B[91m[ERROR] Invalid input! Numeric values expected.\u001B[0m");
+            System.out.println("[ERROR] Invalid input! Numeric values expected.");
             scanner.nextLine(); // Clear buffer
         } catch (PassengerNotFoundException | InvalidDistanceException | InvalidRideException | PaymentFailedException e) {
-            System.out.println("\u001B[91m[ERROR] Booking Error: " + e.getMessage() + "\u001B[0m");
+            System.out.println("[ERROR] Booking Error: " + e.getMessage());
         } catch (IndexOutOfBoundsException e) {
-            System.out.println("\u001B[91m[ERROR] " + e.getMessage() + "\u001B[0m");
+            System.out.println("[ERROR] " + e.getMessage());
         }
     }
 
@@ -181,12 +181,12 @@ public class Main {
      * Displays total earnings and ride count inside a framed summary box.
      */
     private static void handleViewTotalEarnings(RideSharingSystem system) {
-        System.out.println("\n\u001B[94m+-- \u001B[1m\u001B[97mTOTAL SYSTEM EARNINGS\u001B[0m\u001B[94m ----------------------------------+\u001B[0m");
+        System.out.println("\n+-- TOTAL SYSTEM EARNINGS ----------------------------------+");
         int count = system.getTotalRidesCount();
         double earnings = system.calculateTotalEarnings();
-        System.out.println("\u001B[92m+--------------------------------------------------+\u001B[0m");
-        System.out.printf("\u001B[92m|\u001B[0m  Total Completed Rides : %-24d\u001B[92m|\u001B[0m%n", count);
-        System.out.printf("\u001B[92m|\u001B[0m  Total Revenue Earned  : \u001B[1m%-24s\u001B[0m\u001B[92m|\u001B[0m%n", String.format("%.2f BDT", earnings));
-        System.out.println("\u001B[92m+--------------------------------------------------+\u001B[0m");
+        System.out.println("+--------------------------------------------------+");
+        System.out.printf("|  Total Completed Rides : %-24d|%n", count);
+        System.out.printf("|  Total Revenue Earned  : %-24s|%n", String.format("%.2f BDT", earnings));
+        System.out.println("+--------------------------------------------------+");
     }
 }

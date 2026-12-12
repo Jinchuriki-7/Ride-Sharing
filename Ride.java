@@ -103,16 +103,16 @@ public class Ride {
 
     // Display formatted ride receipt/details inside a clean box
     public void displayRideDetails() {
-        System.out.println("\u001B[36m+----------------------------------------------------------+\u001B[0m");
-        System.out.printf("\u001B[36m|\u001B[0m Ride ID           : \u001B[1m\u001B[97m%-36s\u001B[0m \u001B[36m|\u001B[0m%n", rideId);
-        System.out.printf("\u001B[36m|\u001B[0m Passenger         : %-36s \u001B[36m|\u001B[0m%n", (passenger != null ? passenger.getName() + " (" + passenger.getPhoneNumber() + ")" : "N/A"));
-        System.out.printf("\u001B[36m|\u001B[0m Vehicle           : %-36s \u001B[36m|\u001B[0m%n", vehicleType + " [" + vehicleNumber + "]");
-        System.out.printf("\u001B[36m|\u001B[0m Assigned Driver   : %-36s \u001B[36m|\u001B[0m%n", (driver != null ? driver.getName() + " (" + driver.getPhoneNumber() + ")" : "N/A"));
-        System.out.printf("\u001B[36m|\u001B[0m Pickup Location   : %-36s \u001B[36m|\u001B[0m%n", route.getPickupLocation());
-        System.out.printf("\u001B[36m|\u001B[0m Destination       : %-36s \u001B[36m|\u001B[0m%n", route.getDestination());
-        System.out.printf("\u001B[36m|\u001B[0m Distance Traveled : %-36s \u001B[36m|\u001B[0m%n", String.format("%.2f KM", route.getDistance()));
-        System.out.printf("\u001B[36m|\u001B[0m Total Fare        : \u001B[92m\u001B[1m%-36s\u001B[0m \u001B[36m|\u001B[0m%n", String.format("%.2f BDT", fare));
-        System.out.printf("\u001B[36m|\u001B[0m Payment Method    : %-36s \u001B[36m|\u001B[0m%n", paymentMethod);
-        System.out.println("\u001B[36m+----------------------------------------------------------+\u001B[0m");
+        System.out.println("+----------------------------------------------------------+");
+        System.out.printf("| Ride ID           : %-36s |%n", rideId);
+        System.out.printf("| Passenger         : %-36s |%n", (passenger != null ? passenger.getName() + " (" + passenger.getPhoneNumber() + ")" : "N/A"));
+        System.out.printf("| Vehicle           : %-36s |%n", vehicleType + " [" + vehicleNumber + "]");
+        System.out.printf("| Assigned Driver   : %-36s |%n", (driver != null ? driver.getName() + " (" + driver.getPhoneNumber() + ")" : "N/A"));
+        System.out.printf("| Pickup Location   : %-36s |%n", route.getPickupLocation());
+        System.out.printf("| Destination       : %-36s |%n", route.getDestination());
+        System.out.printf("| Distance Traveled : %-36s |%n", String.format("%.2f KM", route.getDistance()));
+        System.out.printf("| Total Fare        : %-36s |%n", String.format("%.2f BDT", fare));
+        System.out.printf("| Payment Method    : %-36s |%n", paymentMethod);
+        System.out.println("+----------------------------------------------------------+");
     }
 }

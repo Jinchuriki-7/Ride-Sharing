@@ -47,19 +47,19 @@ public class Fleet {
     }
 
     public void displayAllVehicles() {
-        System.out.println("\n\u001B[94m+-- \u001B[1m\u001B[97m" + fleetName + " - AVAILABLE VEHICLES\u001B[0m\u001B[94m ----------+\u001B[0m");
-        System.out.println("\u001B[90m  #   | Type  | Reg No             | Rate          | Engine                    | Driver\u001B[0m");
-        System.out.println("\u001B[90m  ----+-------+--------------------+---------------+---------------------------+-------------------------\u001B[0m");
+        System.out.println("\n+-- " + fleetName + " - AVAILABLE VEHICLES ----------+");
+        System.out.println("  #   | Type  | Reg No             | Rate          | Engine                    | Driver");
+        System.out.println("  ----+-------+--------------------+---------------+---------------------------+-------------------------");
         for (int i = 0; i < vehicles.size(); i++) {
-            System.out.print("  \u001B[96m[" + (i + 1) + "]\u001B[0m | ");
+            System.out.print("  [" + (i + 1) + "] | ");
             vehicles.get(i).displayVehicleDetails();
         }
     }
 
     public void displayAllDrivers() {
-        System.out.println("\n\u001B[94m+-- \u001B[1m\u001B[97mREGISTERED DRIVERS\u001B[0m\u001B[94m -------------------------------------+\u001B[0m");
-        System.out.println("\u001B[90m  ID     | Name               | Phone         | Rating  | Location\u001B[0m");
-        System.out.println("\u001B[90m  -------+--------------------+---------------+---------+-----------------\u001B[0m");
+        System.out.println("\n+-- REGISTERED DRIVERS -------------------------------------+");
+        System.out.println("  ID     | Name               | Phone         | Rating  | Location");
+        System.out.println("  -------+--------------------+---------------+---------+-----------------");
         for (Driver d : drivers) {
             d.displayDriverInfo();
         }
