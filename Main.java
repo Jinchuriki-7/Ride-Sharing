@@ -8,6 +8,14 @@ import java.util.*;
 public class Main {
     private static final String ADMIN_PASSWORD = "1234";
 
+    // Simple terminal color constants
+    public static final String RESET  = "\u001B[0m";
+    public static final String CYAN   = "\u001B[36m";
+    public static final String GREEN  = "\u001B[92m";
+    public static final String YELLOW = "\u001B[93m";
+    public static final String RED    = "\u001B[91m";
+    public static final String BLUE   = "\u001B[94m";
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         RideSharingSystem system = new RideSharingSystem();
@@ -18,18 +26,18 @@ public class Main {
         boolean running = true;
 
         System.out.println();
-        System.out.println("+============================================================+");
-        System.out.println("|        RIDE-SHARING / CAB BOOKING SYSTEM (MINI UBER)       |");
-        System.out.println("|       Fast  |  Reliable  |  Bike  |  Car  |  CNG           |");
-        System.out.println("+============================================================+");
+        System.out.println(CYAN + "+============================================================+" + RESET);
+        System.out.println(CYAN + "|        RIDE-SHARING / CAB BOOKING SYSTEM (MINI UBER)       |" + RESET);
+        System.out.println(CYAN + "|       Fast  |  Reliable  |  Bike  |  Car  |  CNG           |" + RESET);
+        System.out.println(CYAN + "+============================================================+" + RESET);
 
         while (running) {
             System.out.println();
-            System.out.println("+-------------------- SELECT PORTAL -------------------------+");
-            System.out.println("|  [1] User / Passenger Section                              |");
-            System.out.println("|  [2] Admin Section                                         |");
-            System.out.println("|  [3] Exit                                                  |");
-            System.out.println("+------------------------------------------------------------+");
+            System.out.println(CYAN + "+-------------------- SELECT PORTAL -------------------------+" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[1]" + RESET + " User / Passenger Section                              " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[2]" + RESET + " Admin Section                                         " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + RED    + "[3]" + RESET + " Exit                                                  " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "+------------------------------------------------------------+" + RESET);
             System.out.print("Enter your choice (1-3): ");
 
             try {
@@ -44,17 +52,17 @@ public class Main {
                         runAdminSection(scanner, system);
                         break;
                     case 3:
-                        System.out.println("[OK] Thank you for using Ride-Sharing System. Goodbye!");
+                        System.out.println(GREEN + "[OK] Thank you for using Ride-Sharing System. Goodbye!" + RESET);
                         running = false;
                         break;
                     default:
-                        System.out.println("[ERROR] Invalid choice! Please select 1, 2, or 3.");
+                        System.out.println(RED + "[ERROR] Invalid choice! Please select 1, 2, or 3." + RESET);
                 }
             } catch (InputMismatchException e) {
-                System.out.println("[ERROR] Invalid input! Please enter a valid numeric option.");
+                System.out.println(RED + "[ERROR] Invalid input! Please enter a valid numeric option." + RESET);
                 scanner.nextLine(); // Clear invalid input from buffer
             } catch (Exception e) {
-                System.out.println("[ERROR] An unexpected error occurred: " + e.getMessage());
+                System.out.println(RED + "[ERROR] An unexpected error occurred: " + e.getMessage() + RESET);
             }
         }
 
@@ -70,13 +78,13 @@ public class Main {
 
         while (inUserMenu) {
             System.out.println();
-            System.out.println("+------------------- USER / PASSENGER SECTION ---------------+");
-            System.out.println("|  [1] Register as New Passenger                             |");
-            System.out.println("|  [2] View Available Vehicles                               |");
-            System.out.println("|  [3] Book a Ride                                           |");
-            System.out.println("|  [4] View Ride History                                     |");
-            System.out.println("|  [5] Back to Main Portal                                   |");
-            System.out.println("+------------------------------------------------------------+");
+            System.out.println(CYAN + "+------------------- USER / PASSENGER SECTION ---------------+" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[1]" + RESET + " Register as New Passenger                             " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[2]" + RESET + " View Available Vehicles                               " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[3]" + RESET + " Book a Ride                                           " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[4]" + RESET + " View Ride History                                     " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + RED    + "[5]" + RESET + " Back to Main Portal                                   " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "+------------------------------------------------------------+" + RESET);
             System.out.print("Enter your choice (1-5): ");
 
             try {
@@ -100,10 +108,10 @@ public class Main {
                         inUserMenu = false;
                         break;
                     default:
-                        System.out.println("[ERROR] Invalid choice! Please select an option between 1 and 5.");
+                        System.out.println(RED + "[ERROR] Invalid choice! Please select an option between 1 and 5." + RESET);
                 }
             } catch (InputMismatchException e) {
-                System.out.println("[ERROR] Invalid input! Please enter a valid numeric option.");
+                System.out.println(RED + "[ERROR] Invalid input! Please enter a valid numeric option." + RESET);
                 scanner.nextLine();
             }
         }
@@ -113,28 +121,28 @@ public class Main {
      * Admin Section login and management menu.
      */
     private static void runAdminSection(Scanner scanner, RideSharingSystem system) {
-        System.out.println("\n+-- ADMIN LOGIN --------------------------------------------+");
+        System.out.println("\n" + BLUE + "+-- ADMIN LOGIN --------------------------------------------+" + RESET);
         System.out.print("  Enter Admin Password (Hint: 1234): ");
         String password = scanner.nextLine();
 
         if (!ADMIN_PASSWORD.equals(password.trim())) {
-            System.out.println("[ERROR] Wrong admin password! Access denied.");
+            System.out.println(RED + "[ERROR] Wrong admin password! Access denied." + RESET);
             return;
         }
 
-        System.out.println("[OK] Admin login successful!");
+        System.out.println(GREEN + "[OK] Admin login successful!" + RESET);
         boolean inAdminMenu = true;
 
         while (inAdminMenu) {
             System.out.println();
-            System.out.println("+---------------------- ADMIN SECTION -----------------------+");
-            System.out.println("|  [1] View All Registered Passengers                        |");
-            System.out.println("|  [2] View Available Vehicles                               |");
-            System.out.println("|  [3] View Drivers & Unique Destinations                    |");
-            System.out.println("|  [4] View All Ride History                                 |");
-            System.out.println("|  [5] View Total System Earnings                            |");
-            System.out.println("|  [6] Back to Main Portal                                   |");
-            System.out.println("+------------------------------------------------------------+");
+            System.out.println(CYAN + "+---------------------- ADMIN SECTION -----------------------+" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[1]" + RESET + " View All Registered Passengers                        " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[2]" + RESET + " View Available Vehicles                               " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[3]" + RESET + " View Drivers & Unique Destinations                    " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[4]" + RESET + " View All Ride History                                 " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[5]" + RESET + " View Total System Earnings                            " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + RED    + "[6]" + RESET + " Back to Main Portal                                   " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "+------------------------------------------------------------+" + RESET);
             System.out.print("Enter your choice (1-6): ");
 
             try {
@@ -162,10 +170,10 @@ public class Main {
                         inAdminMenu = false;
                         break;
                     default:
-                        System.out.println("[ERROR] Invalid choice! Please select an option between 1 and 6.");
+                        System.out.println(RED + "[ERROR] Invalid choice! Please select an option between 1 and 6." + RESET);
                 }
             } catch (InputMismatchException e) {
-                System.out.println("[ERROR] Invalid input! Please enter a valid numeric option.");
+                System.out.println(RED + "[ERROR] Invalid input! Please enter a valid numeric option." + RESET);
                 scanner.nextLine();
             }
         }
@@ -175,7 +183,7 @@ public class Main {
      * Handles passenger registration with custom exception handling.
      */
     private static void handleRegisterPassenger(Scanner scanner, RideSharingSystem system) {
-        System.out.println("\n+-- REGISTER PASSENGER -------------------------------------+");
+        System.out.println("\n" + BLUE + "+-- REGISTER PASSENGER -------------------------------------+" + RESET);
         try {
             System.out.print("  Enter Passenger ID (e.g., P01): ");
             String id = scanner.nextLine();
@@ -188,7 +196,7 @@ public class Main {
 
             system.registerPassenger(id, name, phone);
         } catch (InvalidRideException e) {
-            System.out.println("[ERROR] Registration Failed: " + e.getMessage());
+            System.out.println(RED + "[ERROR] Registration Failed: " + e.getMessage() + RESET);
         }
     }
 
@@ -198,10 +206,10 @@ public class Main {
      */
     private static void handleBookRide(Scanner scanner, RideSharingSystem system,
             NotificationService notificationService, ReceiptPrinter receiptPrinter) {
-        System.out.println("\n+-- BOOK A RIDE --------------------------------------------+");
+        System.out.println("\n" + BLUE + "+-- BOOK A RIDE --------------------------------------------+" + RESET);
 
         if (!system.hasPassengers()) {
-            System.out.println("[NOTICE] No passengers registered yet! Please register a passenger first.");
+            System.out.println(YELLOW + "[NOTICE] No passengers registered yet! Please register a passenger first." + RESET);
             return;
         }
 
@@ -211,7 +219,7 @@ public class Main {
             String passengerId = scanner.nextLine();
             Passenger passenger = system.findPassengerById(passengerId);
 
-            System.out.println("[INFO] Booking for: " + passenger.getName() + " (" + passenger.getPhoneNumber() + ")");
+            System.out.println(CYAN + "[INFO] Booking for: " + passenger.getName() + " (" + passenger.getPhoneNumber() + ")" + RESET);
 
             // Step 2: Choose Vehicle
             system.viewAvailableVehicles();
@@ -236,9 +244,9 @@ public class Main {
             String promoCode = scanner.nextLine();
 
             // Step 4: Payment Method (Payable Interface)
-            System.out.println("\n  Select Payment Method:");
-            System.out.println("    [1] Cash");
-            System.out.println("    [2] Digital (bKash / Nagad / Card)");
+            System.out.println("\n  " + CYAN + "Select Payment Method:" + RESET);
+            System.out.println("    " + YELLOW + "[1]" + RESET + " Cash");
+            System.out.println("    " + YELLOW + "[2]" + RESET + " Digital (bKash / Nagad / Card)");
             System.out.print("  Enter payment option (1-2): ");
             int paymentChoice = scanner.nextInt();
             scanner.nextLine(); // Consume newline
@@ -257,16 +265,16 @@ public class Main {
             // Step 5: Book Ride (Dependencies used internally)
             system.bookRide(passenger, selectedVehicle, pickup, destination, distance,
                     promoCode, paymentMethod, notificationService, receiptPrinter);
-            System.out.println("[OK] Ride Booked Successfully!");
+            System.out.println(GREEN + "[OK] Ride Booked Successfully!" + RESET);
 
         } catch (InputMismatchException e) {
-            System.out.println("[ERROR] Invalid input! Numeric values expected.");
+            System.out.println(RED + "[ERROR] Invalid input! Numeric values expected." + RESET);
             scanner.nextLine(); // Clear buffer
         } catch (PassengerNotFoundException | InvalidDistanceException | InvalidRideException
                 | PaymentFailedException e) {
-            System.out.println("[ERROR] Booking Error: " + e.getMessage());
+            System.out.println(RED + "[ERROR] Booking Error: " + e.getMessage() + RESET);
         } catch (IndexOutOfBoundsException e) {
-            System.out.println("[ERROR] " + e.getMessage());
+            System.out.println(RED + "[ERROR] " + e.getMessage() + RESET);
         }
     }
 
@@ -274,12 +282,12 @@ public class Main {
      * Displays total earnings and ride count inside a framed summary box.
      */
     private static void handleViewTotalEarnings(RideSharingSystem system) {
-        System.out.println("\n+-- TOTAL SYSTEM EARNINGS ----------------------------------+");
+        System.out.println("\n" + BLUE + "+-- TOTAL SYSTEM EARNINGS ----------------------------------+" + RESET);
         int count = system.getTotalRidesCount();
         double earnings = system.calculateTotalEarnings();
-        System.out.println("+--------------------------------------------------+");
-        System.out.printf("|  Total Completed Rides : %-24d|%n", count);
-        System.out.printf("|  Total Revenue Earned  : %-24s|%n", String.format("%.2f BDT", earnings));
-        System.out.println("+--------------------------------------------------+");
+        System.out.println(GREEN + "+--------------------------------------------------+" + RESET);
+        System.out.printf(GREEN + "|" + RESET + "  Total Completed Rides : %-24d" + GREEN + "|" + RESET + "%n", count);
+        System.out.printf(GREEN + "|" + RESET + "  Total Revenue Earned  : %-24s" + GREEN + "|" + RESET + "%n", String.format("%.2f BDT", earnings));
+        System.out.println(GREEN + "+--------------------------------------------------+" + RESET);
     }
 }

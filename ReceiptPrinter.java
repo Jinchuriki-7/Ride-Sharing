@@ -9,7 +9,7 @@ public class ReceiptPrinter {
             return;
         }
         System.out.println();
-        System.out.println("=================[ OFFICIAL RIDE RECEIPT ]=================");
+        System.out.println(Main.CYAN + "=================[ OFFICIAL RIDE RECEIPT ]=================" + Main.RESET);
         ride.displayRideDetails();
         System.out.println("          Thank you for riding with Mini Uber!             ");
     }

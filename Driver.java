@@ -95,7 +95,7 @@ public class Driver extends Person implements Trackable {
 
     // Display driver information in aligned format
     public void displayDriverInfo() {
-        System.out.printf("  %-6s | %-18s | %-13s | %.1f/5.0 | %s%n",
+        System.out.printf("  " + Main.CYAN + "%-6s" + Main.RESET + " | %-18s | %-13s | " + Main.YELLOW + "%.1f/5.0" + Main.RESET + " | %s%n",
                 getId(), getName(), getPhoneNumber(), rating, currentLocation);
     }
 }
