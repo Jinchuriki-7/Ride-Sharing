@@ -48,6 +48,13 @@ public class RideSharingSystem {
         // Active promo codes stored in HashSet
         validPromoCodes.add("RIDE10");
         validPromoCodes.add("SAVE20");
+
+        // Pre-registered default passengers (Team Members)
+        passengerMap.put("252-15-001", new Passenger("252-15-001", "Abdullah Bin Amir", "01700000001"));
+        passengerMap.put("252-15-184", new Passenger("252-15-184", "Farhanul Haque", "01700000002"));
+        passengerMap.put("252-15-355", new Passenger("252-15-355", "Moushiku Rahman", "01700000003"));
+        passengerMap.put("252-15-747", new Passenger("252-15-747", "Khandhakar Asif Mahabub", "01700000004"));
+        passengerMap.put("252-15-760", new Passenger("252-15-760", "Md. Atikur Rahman", "01700000005"));
     }
 
     /**
@@ -99,8 +106,8 @@ public class RideSharingSystem {
             ConsoleUI.printWarning("No passengers registered yet.");
             return;
         }
-        System.out.println(ConsoleUI.GRAY + "  #  | ID     | Name                 | Phone         | Promos" + ConsoleUI.RESET);
-        System.out.println(ConsoleUI.GRAY + "  ---+--------+----------------------+---------------+-------------" + ConsoleUI.RESET);
+        System.out.println(ConsoleUI.GRAY + "  #  | ID          | Name                      | Phone         | Promos" + ConsoleUI.RESET);
+        System.out.println(ConsoleUI.GRAY + "  ---+-------------+---------------------------+---------------+-------------" + ConsoleUI.RESET);
         int count = 1;
         for (Passenger p : passengerMap.values()) {
             System.out.printf("  %-2d | ", count++);
