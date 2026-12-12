@@ -1,5 +1,4 @@
-import java.util.InputMismatchException;
-import java.util.Scanner;
+import java.util.*;
 
 /**
  * Main class provides the console menu and handles user interaction.
@@ -13,7 +12,6 @@ public class Main {
         // Dependency objects passed into system methods when needed
         NotificationService notificationService = new NotificationService();
         ReceiptPrinter receiptPrinter = new ReceiptPrinter();
-        DistanceCalculator distanceCalculator = new DistanceCalculator();
 
         boolean running = true;
 
@@ -38,7 +36,7 @@ public class Main {
                         system.viewAvailableVehicles();
                         break;
                     case 4:
-                        handleBookRide(scanner, system, notificationService, receiptPrinter, distanceCalculator);
+                        handleBookRide(scanner, system, notificationService, receiptPrinter);
                         break;
                     case 5:
                         system.viewRideHistory();
@@ -93,8 +91,7 @@ public class Main {
      * Handles booking a ride with promo code, payment method, and custom exception handling.
      */
     private static void handleBookRide(Scanner scanner, RideSharingSystem system,
-                                       NotificationService notificationService, ReceiptPrinter receiptPrinter,
-                                       DistanceCalculator distanceCalculator) {
+                                       NotificationService notificationService, ReceiptPrinter receiptPrinter) {
         ConsoleUI.printSectionHeader("BOOK A RIDE");
 
         if (!system.hasPassengers()) {
@@ -121,15 +118,16 @@ public class Main {
 
             Vehicle selectedVehicle = system.getVehicleByIndex(vehicleChoice);
 
-            // Step 3: Pickup, Destination, Auto-Calculated Distance, Promo Code
+            // Step 3: Pickup, Destination, Distance, Promo Code
             ConsoleUI.printPrompt("  Enter Pickup Location: ");
             String pickup = scanner.nextLine();
 
             ConsoleUI.printPrompt("  Enter Destination    : ");
             String destination = scanner.nextLine();
 
-            double distance = distanceCalculator.calculateDistance(pickup, destination);
-            ConsoleUI.printInfo(String.format("Calculated Route Distance: %.2f KM", distance));
+            ConsoleUI.printPrompt("  Enter Distance (KM)  : ");
+            double distance = scanner.nextDouble();
+            scanner.nextLine(); // Consume newline
 
             ConsoleUI.printPrompt("  Promo Code (RIDE10 / SAVE20 or Enter to skip): ");
             String promoCode = scanner.nextLine();

@@ -1,4 +1,4 @@
-import java.util.HashSet;
+import java.util.*;
 
 /**
  * Passenger class extends Person (Concept 4: Inheritance).
