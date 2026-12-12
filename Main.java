@@ -27,8 +27,8 @@ public class Main {
 
         System.out.println();
         System.out.println(CYAN + "+============================================================+" + RESET);
-        System.out.println(CYAN + "|        RIDE-SHARING / CAB BOOKING SYSTEM (MINI UBER)       |" + RESET);
-        System.out.println(CYAN + "|       Fast  |  Reliable  |  Bike  |  Car  |  CNG           |" + RESET);
+        System.out.println(CYAN + "|" + YELLOW + "        RIDE-SHARING / CAB BOOKING SYSTEM (MINI UBER)       " + CYAN + "|" + RESET);
+        System.out.println(CYAN + "|" + GREEN  + "       Fast  |  Reliable  |  Bike  |  Car  |  CNG           " + CYAN + "|" + RESET);
         System.out.println(CYAN + "+============================================================+" + RESET);
 
         while (running) {
