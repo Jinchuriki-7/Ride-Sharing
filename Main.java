@@ -122,11 +122,8 @@ public class Main {
             System.out.println("[INFO] Booking for: " + passenger.getName() + " (" + passenger.getPhoneNumber() + ")");
 
             // Step 2: Choose Vehicle
-            System.out.println("\n  Select Vehicle Type:");
-            System.out.println("    [1] Bike  (15 BDT / KM)");
-            System.out.println("    [2] Car   (30 BDT / KM)");
-            System.out.println("    [3] CNG   (20 BDT / KM)");
-            System.out.print("  Enter vehicle option (1-3): ");
+            system.viewAvailableVehicles();
+            System.out.print("  Enter vehicle option (1-6): ");
             int vehicleChoice = scanner.nextInt();
             scanner.nextLine(); // Consume newline
 

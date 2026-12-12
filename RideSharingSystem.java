@@ -28,31 +28,95 @@ public class RideSharingSystem {
         initializeDefaultData();
     }
 
-    // Set up default drivers, vehicles, and promo codes
+    // Set up default drivers, vehicles, promo codes, passengers, and demo rides
     private void initializeDefaultData() {
-        // Drivers created independently (Aggregation)
+        // 1. Pre-loaded Drivers (Aggregation)
         Driver driver1 = new Driver("D-101", "Rahim Uddin", "01711000001", "DL-88101", 4.9);
+        driver1.updateLocation("Dhanmondi 27");
         Driver driver2 = new Driver("D-102", "Karim Hossain", "01812000002", "DL-88102", 4.7);
+        driver2.updateLocation("Gulshan 2");
         Driver driver3 = new Driver("D-103", "Salam Mia", "01913000003", "DL-88103", 4.8);
+        driver3.updateLocation("Mirpur 10");
+        Driver driver4 = new Driver("D-104", "Jamal Uddin", "01614000004", "DL-88104", 4.6);
+        driver4.updateLocation("Uttara Sector 7");
+        Driver driver5 = new Driver("D-105", "Rafiqul Islam", "01515000005", "DL-88105", 5.0);
+        driver5.updateLocation("Banani");
+        Driver driver6 = new Driver("D-106", "Habibullah Khan", "01316000006", "DL-88106", 4.5);
+        driver6.updateLocation("Motijheel");
 
         fleet.addDriver(driver1);
         fleet.addDriver(driver2);
         fleet.addDriver(driver3);
+        fleet.addDriver(driver4);
+        fleet.addDriver(driver5);
+        fleet.addDriver(driver6);
 
-        fleet.addVehicle(new Bike("DHK-METRO-HA-1234", driver1));
-        fleet.addVehicle(new Car("DHK-METRO-GA-5678", driver2));
-        fleet.addVehicle(new CNG("DHK-METRO-THA-9012", driver3));
+        // 2. Pre-loaded Vehicles (Bikes, Cars, CNGs)
+        Vehicle bike1 = new Bike("DHK-METRO-HA-1234", driver1);
+        Vehicle car1 = new Car("DHK-METRO-GA-5678", driver2);
+        Vehicle cng1 = new CNG("DHK-METRO-THA-9012", driver3);
+        Vehicle bike2 = new Bike("DHK-METRO-HA-4321", driver4);
+        Vehicle car2 = new Car("DHK-METRO-GA-8765", driver5);
+        Vehicle cng2 = new CNG("DHK-METRO-THA-2109", driver6);
 
-        // Active promo codes stored in HashSet
+        fleet.addVehicle(bike1);
+        fleet.addVehicle(car1);
+        fleet.addVehicle(cng1);
+        fleet.addVehicle(bike2);
+        fleet.addVehicle(car2);
+        fleet.addVehicle(cng2);
+
+        // 3. Active promo codes stored in HashSet
         validPromoCodes.add("RIDE10");
         validPromoCodes.add("SAVE20");
 
-        // Pre-registered default passengers (Team Members)
-        passengerMap.put("252-15-001", new Passenger("252-15-001", "Abdullah Bin Amir", "01700000001"));
-        passengerMap.put("252-15-184", new Passenger("252-15-184", "Farhanul Haque", "01700000002"));
-        passengerMap.put("252-15-355", new Passenger("252-15-355", "Moushiku Rahman", "01700000003"));
-        passengerMap.put("252-15-747", new Passenger("252-15-747", "Khandhakar Asif Mahabub", "01700000004"));
-        passengerMap.put("252-15-760", new Passenger("252-15-760", "Md. Atikur Rahman", "01700000005"));
+        // 4. Pre-registered default passengers (5 Team Members + 3 Extra Demo Passengers)
+        Passenger p1 = new Passenger("252-15-001", "Abdullah Bin Amir", "01700000001");
+        Passenger p2 = new Passenger("252-15-184", "Farhanul Haque", "01700000002");
+        Passenger p3 = new Passenger("252-15-355", "Moushiku Rahman", "01700000003");
+        Passenger p4 = new Passenger("252-15-747", "Khandhakar Asif Mahabub", "01700000004");
+        Passenger p5 = new Passenger("252-15-760", "Md. Atikur Rahman", "01700000005");
+        Passenger p6 = new Passenger("P-101", "Tanvir Ahmed", "01711223344");
+        Passenger p7 = new Passenger("P-102", "Nusrat Jahan", "01822334455");
+        Passenger p8 = new Passenger("P-103", "Sajib Chowdhury", "01933445566");
+
+        passengerMap.put("252-15-001", p1);
+        passengerMap.put("252-15-184", p2);
+        passengerMap.put("252-15-355", p3);
+        passengerMap.put("252-15-747", p4);
+        passengerMap.put("252-15-760", p5);
+        passengerMap.put("P-101", p6);
+        passengerMap.put("P-102", p7);
+        passengerMap.put("P-103", p8);
+
+        // 5. Pre-loaded Demo Ride History, Earnings & Unique Destinations
+        addDemoRide(p1, bike1, "Dhanmondi 27", "Gulshan 2", 10.0, "Cash");
+        addDemoRide(p2, car1, "Banani", "Uttara Sector 7", 12.5, "bKash (01700000002)");
+        addDemoRide(p3, cng1, "Mirpur 10", "Motijheel", 14.0, "Nagad (01700000003)");
+        addDemoRide(p4, car2, "Farmgate", "Bashundhara R/A", 11.0, "Card (4532****1122)");
+        addDemoRide(p5, bike2, "Uttara Sector 3", "Banani", 9.0, "Cash");
+        addDemoRide(p6, cng2, "Mohakhali", "Gulshan 2", 4.5, "Cash");
+    }
+
+    // Helper method to populate initial demo rides cleanly
+    private void addDemoRide(Passenger passenger, Vehicle vehicle, String pickup, String destination,
+                             double distance, String paymentMethod) {
+        double fare = vehicle.calculateFare(distance);
+        String rideId = "RIDE-" + (nextRideNumber++);
+        Ride ride = new Ride(
+                rideId,
+                passenger,
+                vehicle.getDriver(),
+                vehicle.getVehicleType(),
+                vehicle.getVehicleNumber(),
+                pickup,
+                destination,
+                distance,
+                fare,
+                paymentMethod
+        );
+        rideHistory.add(ride);
+        visitedDestinations.add(destination);
     }
 
     /**
