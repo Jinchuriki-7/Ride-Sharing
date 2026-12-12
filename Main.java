@@ -6,7 +6,7 @@ import java.util.*;
  * and Exception Handling (Concept 12).
  */
 public class Main {
-    private static final String ADMIN_PASSWORD = "admin123";
+    private static final String ADMIN_PASSWORD = "1234";
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -65,7 +65,7 @@ public class Main {
      * User / Passenger Section menu and actions.
      */
     private static void runUserSection(Scanner scanner, RideSharingSystem system,
-                                       NotificationService notificationService, ReceiptPrinter receiptPrinter) {
+            NotificationService notificationService, ReceiptPrinter receiptPrinter) {
         boolean inUserMenu = true;
 
         while (inUserMenu) {
@@ -114,7 +114,7 @@ public class Main {
      */
     private static void runAdminSection(Scanner scanner, RideSharingSystem system) {
         System.out.println("\n+-- ADMIN LOGIN --------------------------------------------+");
-        System.out.print("  Enter Admin Password (Hint: admin123): ");
+        System.out.print("  Enter Admin Password (Hint: 1234): ");
         String password = scanner.nextLine();
 
         if (!ADMIN_PASSWORD.equals(password.trim())) {
@@ -193,10 +193,11 @@ public class Main {
     }
 
     /**
-     * Handles booking a ride with promo code, payment method, and custom exception handling.
+     * Handles booking a ride with promo code, payment method, and custom exception
+     * handling.
      */
     private static void handleBookRide(Scanner scanner, RideSharingSystem system,
-                                       NotificationService notificationService, ReceiptPrinter receiptPrinter) {
+            NotificationService notificationService, ReceiptPrinter receiptPrinter) {
         System.out.println("\n+-- BOOK A RIDE --------------------------------------------+");
 
         if (!system.hasPassengers()) {
@@ -261,7 +262,8 @@ public class Main {
         } catch (InputMismatchException e) {
             System.out.println("[ERROR] Invalid input! Numeric values expected.");
             scanner.nextLine(); // Clear buffer
-        } catch (PassengerNotFoundException | InvalidDistanceException | InvalidRideException | PaymentFailedException e) {
+        } catch (PassengerNotFoundException | InvalidDistanceException | InvalidRideException
+                | PaymentFailedException e) {
             System.out.println("[ERROR] Booking Error: " + e.getMessage());
         } catch (IndexOutOfBoundsException e) {
             System.out.println("[ERROR] " + e.getMessage());
