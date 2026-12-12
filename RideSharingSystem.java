@@ -160,6 +160,61 @@ public class RideSharingSystem {
     }
 
     /**
+     * Registers a new driver (rider) along with their vehicle in the Fleet.
+     */
+    public void registerDriverAndVehicle(String driverId, String name, String phoneNumber,
+                                         String licenseNumber, int vehicleTypeChoice, String vehicleNumber)
+            throws InvalidRideException {
+        if (driverId == null || driverId.trim().isEmpty()) {
+            throw new InvalidRideException("Driver ID cannot be empty.");
+        }
+        if (name == null || name.trim().isEmpty()) {
+            throw new InvalidRideException("Driver name cannot be empty.");
+        }
+        if (phoneNumber == null || phoneNumber.trim().isEmpty()) {
+            throw new InvalidRideException("Phone number cannot be empty.");
+        }
+        if (vehicleNumber == null || vehicleNumber.trim().isEmpty()) {
+            throw new InvalidRideException("Vehicle registration number cannot be empty.");
+        }
+
+        for (Driver d : fleet.getDrivers()) {
+            if (d.getId().equalsIgnoreCase(driverId.trim())) {
+                throw new InvalidRideException("Driver ID '" + driverId.trim() + "' already exists!");
+            }
+        }
+
+        String license = (licenseNumber == null || licenseNumber.trim().isEmpty())
+                ? "DL-" + driverId.trim()
+                : licenseNumber.trim();
+
+        Driver newDriver = new Driver(driverId.trim(), name.trim(), phoneNumber.trim(), license, 5.0);
+        Vehicle newVehicle;
+        switch (vehicleTypeChoice) {
+            case 1:
+                newVehicle = new Bike(vehicleNumber.trim(), newDriver);
+                break;
+            case 2:
+                newVehicle = new Car(vehicleNumber.trim(), newDriver);
+                break;
+            case 3:
+                newVehicle = new CNG(vehicleNumber.trim(), newDriver);
+                break;
+            default:
+                throw new InvalidRideException("Invalid vehicle type! Choose 1 (Bike), 2 (Car), or 3 (CNG).");
+        }
+
+        fleet.addDriver(newDriver);
+        fleet.addVehicle(newVehicle);
+        System.out.println(Main.GREEN + "[OK] Driver & " + newVehicle.getVehicleType()
+                + " registered successfully: " + name.trim() + " (ID: " + driverId.trim() + ")" + Main.RESET);
+    }
+
+    public int getVehicleCount() {
+        return fleet.getVehicles().size();
+    }
+
+    /**
      * Displays all registered passengers from HashMap.
      */
     public void viewPassengerInformation() {

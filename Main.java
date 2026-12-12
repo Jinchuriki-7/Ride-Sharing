@@ -141,9 +141,10 @@ public class Main {
             System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[3]" + RESET + " View Drivers & Unique Destinations                    " + CYAN + "|" + RESET);
             System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[4]" + RESET + " View All Ride History                                 " + CYAN + "|" + RESET);
             System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[5]" + RESET + " View Total System Earnings                            " + CYAN + "|" + RESET);
-            System.out.println(CYAN + "|" + RESET + "  " + RED    + "[6]" + RESET + " Back to Main Portal                                   " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + YELLOW + "[6]" + RESET + " Add New Driver / Rider & Vehicle                      " + CYAN + "|" + RESET);
+            System.out.println(CYAN + "|" + RESET + "  " + RED    + "[7]" + RESET + " Back to Main Portal                                   " + CYAN + "|" + RESET);
             System.out.println(CYAN + "+------------------------------------------------------------+" + RESET);
-            System.out.print("Enter your choice (1-6): ");
+            System.out.print("Enter your choice (1-7): ");
 
             try {
                 int choice = scanner.nextInt();
@@ -167,10 +168,13 @@ public class Main {
                         handleViewTotalEarnings(system);
                         break;
                     case 6:
+                        handleRegisterDriver(scanner, system);
+                        break;
+                    case 7:
                         inAdminMenu = false;
                         break;
                     default:
-                        System.out.println(RED + "[ERROR] Invalid choice! Please select an option between 1 and 6." + RESET);
+                        System.out.println(RED + "[ERROR] Invalid choice! Please select an option between 1 and 7." + RESET);
                 }
             } catch (InputMismatchException e) {
                 System.out.println(RED + "[ERROR] Invalid input! Please enter a valid numeric option." + RESET);
@@ -201,6 +205,44 @@ public class Main {
     }
 
     /**
+     * Handles adding a new driver (rider) and their vehicle.
+     */
+    private static void handleRegisterDriver(Scanner scanner, RideSharingSystem system) {
+        System.out.println("\n" + BLUE + "+-- ADD NEW DRIVER / RIDER ---------------------------------+" + RESET);
+        try {
+            System.out.print("  Enter Driver ID (e.g., D-107): ");
+            String id = scanner.nextLine();
+
+            System.out.print("  Enter Driver Name            : ");
+            String name = scanner.nextLine();
+
+            System.out.print("  Enter Phone Number           : ");
+            String phone = scanner.nextLine();
+
+            System.out.print("  Enter License Number         : ");
+            String license = scanner.nextLine();
+
+            System.out.println("\n  " + CYAN + "Select Vehicle Type:" + RESET);
+            System.out.println("    " + YELLOW + "[1]" + RESET + " Bike  (15 BDT / KM)");
+            System.out.println("    " + YELLOW + "[2]" + RESET + " Car   (30 BDT / KM)");
+            System.out.println("    " + YELLOW + "[3]" + RESET + " CNG   (20 BDT / KM)");
+            System.out.print("  Enter vehicle type (1-3): ");
+            int typeChoice = scanner.nextInt();
+            scanner.nextLine(); // Consume newline
+
+            System.out.print("  Enter Vehicle Reg No (e.g., DHK-METRO-HA-9999): ");
+            String regNo = scanner.nextLine();
+
+            system.registerDriverAndVehicle(id, name, phone, license, typeChoice, regNo);
+        } catch (InputMismatchException e) {
+            System.out.println(RED + "[ERROR] Invalid input! Vehicle type must be 1, 2, or 3." + RESET);
+            scanner.nextLine();
+        } catch (InvalidRideException e) {
+            System.out.println(RED + "[ERROR] Driver Registration Failed: " + e.getMessage() + RESET);
+        }
+    }
+
+    /**
      * Handles booking a ride with promo code, payment method, and custom exception
      * handling.
      */
@@ -223,7 +265,7 @@ public class Main {
 
             // Step 2: Choose Vehicle
             system.viewAvailableVehicles();
-            System.out.print("  Enter vehicle option (1-6): ");
+            System.out.print("  Enter vehicle option (1-" + system.getVehicleCount() + "): ");
             int vehicleChoice = scanner.nextInt();
             scanner.nextLine(); // Consume newline
 
