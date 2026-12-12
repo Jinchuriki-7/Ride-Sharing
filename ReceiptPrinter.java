@@ -9,8 +9,8 @@ public class ReceiptPrinter {
             return;
         }
         System.out.println();
-        System.out.println(ConsoleUI.BRIGHT_CYAN + "=================[ OFFICIAL RIDE RECEIPT ]=================" + ConsoleUI.RESET);
+        System.out.println("=================[ OFFICIAL RIDE RECEIPT ]=================");
         ride.displayRideDetails();
-        System.out.println(ConsoleUI.GRAY + "          Thank you for riding with Mini Uber!             " + ConsoleUI.RESET);
+        System.out.println("          Thank you for riding with Mini Uber!             ");
     }
 }

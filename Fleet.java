@@ -47,19 +47,19 @@ public class Fleet {
     }
 
     public void displayAllVehicles() {
-        ConsoleUI.printSectionHeader(fleetName + " - AVAILABLE VEHICLES");
-        System.out.println(ConsoleUI.GRAY + "  #   | Type  | Reg No             | Rate          | Engine                    | Driver" + ConsoleUI.RESET);
-        System.out.println(ConsoleUI.GRAY + "  ----+-------+--------------------+---------------+---------------------------+-------------------------" + ConsoleUI.RESET);
+        System.out.println("\n+-- " + fleetName + " - AVAILABLE VEHICLES ----------+");
+        System.out.println("  #   | Type  | Reg No             | Rate          | Engine                    | Driver");
+        System.out.println("  ----+-------+--------------------+---------------+---------------------------+-------------------------");
         for (int i = 0; i < vehicles.size(); i++) {
-            System.out.print("  " + ConsoleUI.BRIGHT_CYAN + "[" + (i + 1) + "]" + ConsoleUI.RESET + " | ");
+            System.out.print("  [" + (i + 1) + "] | ");
             vehicles.get(i).displayVehicleDetails();
         }
     }
 
     public void displayAllDrivers() {
-        ConsoleUI.printSectionHeader("REGISTERED DRIVERS");
-        System.out.println(ConsoleUI.GRAY + "  ID     | Name               | Phone         | Rating  | Location" + ConsoleUI.RESET);
-        System.out.println(ConsoleUI.GRAY + "  -------+--------------------+---------------+---------+-----------------" + ConsoleUI.RESET);
+        System.out.println("\n+-- REGISTERED DRIVERS -------------------------------------+");
+        System.out.println("  ID     | Name               | Phone         | Rating  | Location");
+        System.out.println("  -------+--------------------+---------------+---------+-----------------");
         for (Driver d : drivers) {
             d.displayDriverInfo();
         }

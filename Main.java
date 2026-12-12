@@ -15,11 +15,25 @@ public class Main {
 
         boolean running = true;
 
-        ConsoleUI.printAppBanner();
+        System.out.println();
+        System.out.println("+============================================================+");
+        System.out.println("|        RIDE-SHARING / CAB BOOKING SYSTEM (MINI UBER)       |");
+        System.out.println("|       Fast  |  Reliable  |  Bike  |  Car  |  CNG           |");
+        System.out.println("+============================================================+");
 
         while (running) {
-            ConsoleUI.printMainMenu();
-            ConsoleUI.printPrompt("Enter your choice (1-8): ");
+            System.out.println();
+            System.out.println("+---------------------- MAIN MENU ---------------------------+");
+            System.out.println("|  [1] Register Passenger                                     |");
+            System.out.println("|  [2] View Passenger Information                             |");
+            System.out.println("|  [3] View Available Vehicles                                |");
+            System.out.println("|  [4] Book a Ride                                            |");
+            System.out.println("|  [5] View Ride History                                      |");
+            System.out.println("|  [6] View Total Earnings                                    |");
+            System.out.println("|  [7] View Drivers & Unique Destinations                     |");
+            System.out.println("|  [8] Exit                                                   |");
+            System.out.println("+------------------------------------------------------------+");
+            System.out.print("Enter your choice (1-8): ");
 
             try {
                 int choice = scanner.nextInt();
@@ -49,17 +63,17 @@ public class Main {
                         system.viewSystemAnalytics();
                         break;
                     case 8:
-                        ConsoleUI.printSuccess("Thank you for using Ride-Sharing System. Goodbye!");
+                        System.out.println("[OK] Thank you for using Ride-Sharing System. Goodbye!");
                         running = false;
                         break;
                     default:
-                        ConsoleUI.printError("Invalid choice! Please select an option between 1 and 8.");
+                        System.out.println("[ERROR] Invalid choice! Please select an option between 1 and 8.");
                 }
             } catch (InputMismatchException e) {
-                ConsoleUI.printError("Invalid input! Please enter a valid numeric option.");
+                System.out.println("[ERROR] Invalid input! Please enter a valid numeric option.");
                 scanner.nextLine(); // Clear invalid input from buffer
             } catch (Exception e) {
-                ConsoleUI.printError("An unexpected error occurred: " + e.getMessage());
+                System.out.println("[ERROR] An unexpected error occurred: " + e.getMessage());
             }
         }
 
@@ -70,20 +84,20 @@ public class Main {
      * Handles passenger registration with custom exception handling.
      */
     private static void handleRegisterPassenger(Scanner scanner, RideSharingSystem system) {
-        ConsoleUI.printSectionHeader("REGISTER PASSENGER");
+        System.out.println("\n+-- REGISTER PASSENGER -------------------------------------+");
         try {
-            ConsoleUI.printPrompt("  Enter Passenger ID (e.g., P01): ");
+            System.out.print("  Enter Passenger ID (e.g., P01): ");
             String id = scanner.nextLine();
 
-            ConsoleUI.printPrompt("  Enter Passenger Name        : ");
+            System.out.print("  Enter Passenger Name        : ");
             String name = scanner.nextLine();
 
-            ConsoleUI.printPrompt("  Enter Phone Number          : ");
+            System.out.print("  Enter Phone Number          : ");
             String phone = scanner.nextLine();
 
             system.registerPassenger(id, name, phone);
         } catch (InvalidRideException e) {
-            ConsoleUI.printError("Registration Failed: " + e.getMessage());
+            System.out.println("[ERROR] Registration Failed: " + e.getMessage());
         }
     }
 
@@ -92,59 +106,59 @@ public class Main {
      */
     private static void handleBookRide(Scanner scanner, RideSharingSystem system,
                                        NotificationService notificationService, ReceiptPrinter receiptPrinter) {
-        ConsoleUI.printSectionHeader("BOOK A RIDE");
+        System.out.println("\n+-- BOOK A RIDE --------------------------------------------+");
 
         if (!system.hasPassengers()) {
-            ConsoleUI.printWarning("No passengers registered yet! Please register a passenger first (Option 1).");
+            System.out.println("[NOTICE] No passengers registered yet! Please register a passenger first (Option 1).");
             return;
         }
 
         try {
             // Step 1: Identify Passenger (HashMap lookup + PassengerNotFoundException)
-            ConsoleUI.printPrompt("  Enter Passenger ID: ");
+            System.out.print("  Enter Passenger ID: ");
             String passengerId = scanner.nextLine();
             Passenger passenger = system.findPassengerById(passengerId);
 
-            ConsoleUI.printInfo("Booking for: " + passenger.getName() + " (" + passenger.getPhoneNumber() + ")");
+            System.out.println("[INFO] Booking for: " + passenger.getName() + " (" + passenger.getPhoneNumber() + ")");
 
             // Step 2: Choose Vehicle
-            System.out.println("\n  " + ConsoleUI.CYAN + "Select Vehicle Type:" + ConsoleUI.RESET);
-            System.out.println("    " + ConsoleUI.YELLOW + "[1]" + ConsoleUI.RESET + " Bike  (15 BDT / KM)");
-            System.out.println("    " + ConsoleUI.YELLOW + "[2]" + ConsoleUI.RESET + " Car   (30 BDT / KM)");
-            System.out.println("    " + ConsoleUI.YELLOW + "[3]" + ConsoleUI.RESET + " CNG   (20 BDT / KM)");
-            ConsoleUI.printPrompt("  Enter vehicle option (1-3): ");
+            System.out.println("\n  Select Vehicle Type:");
+            System.out.println("    [1] Bike  (15 BDT / KM)");
+            System.out.println("    [2] Car   (30 BDT / KM)");
+            System.out.println("    [3] CNG   (20 BDT / KM)");
+            System.out.print("  Enter vehicle option (1-3): ");
             int vehicleChoice = scanner.nextInt();
             scanner.nextLine(); // Consume newline
 
             Vehicle selectedVehicle = system.getVehicleByIndex(vehicleChoice);
 
             // Step 3: Pickup, Destination, Distance, Promo Code
-            ConsoleUI.printPrompt("  Enter Pickup Location: ");
+            System.out.print("  Enter Pickup Location: ");
             String pickup = scanner.nextLine();
 
-            ConsoleUI.printPrompt("  Enter Destination    : ");
+            System.out.print("  Enter Destination    : ");
             String destination = scanner.nextLine();
 
-            ConsoleUI.printPrompt("  Enter Distance (KM)  : ");
+            System.out.print("  Enter Distance (KM)  : ");
             double distance = scanner.nextDouble();
             scanner.nextLine(); // Consume newline
 
-            ConsoleUI.printPrompt("  Promo Code (RIDE10 / SAVE20 or Enter to skip): ");
+            System.out.print("  Promo Code (RIDE10 / SAVE20 or Enter to skip): ");
             String promoCode = scanner.nextLine();
 
             // Step 4: Payment Method (Payable Interface)
-            System.out.println("\n  " + ConsoleUI.CYAN + "Select Payment Method:" + ConsoleUI.RESET);
-            System.out.println("    " + ConsoleUI.YELLOW + "[1]" + ConsoleUI.RESET + " Cash");
-            System.out.println("    " + ConsoleUI.YELLOW + "[2]" + ConsoleUI.RESET + " Digital (bKash / Nagad / Card)");
-            ConsoleUI.printPrompt("  Enter payment option (1-2): ");
+            System.out.println("\n  Select Payment Method:");
+            System.out.println("    [1] Cash");
+            System.out.println("    [2] Digital (bKash / Nagad / Card)");
+            System.out.print("  Enter payment option (1-2): ");
             int paymentChoice = scanner.nextInt();
             scanner.nextLine(); // Consume newline
 
             Payable paymentMethod;
             if (paymentChoice == 2) {
-                ConsoleUI.printPrompt("  Enter Provider (bKash / Nagad / Card): ");
+                System.out.print("  Enter Provider (bKash / Nagad / Card): ");
                 String provider = scanner.nextLine();
-                ConsoleUI.printPrompt("  Enter Account/Card Number          : ");
+                System.out.print("  Enter Account/Card Number          : ");
                 String account = scanner.nextLine();
                 paymentMethod = new DigitalPayment(provider, account);
             } else {
@@ -154,15 +168,15 @@ public class Main {
             // Step 5: Book Ride (Dependencies used internally)
             system.bookRide(passenger, selectedVehicle, pickup, destination, distance,
                     promoCode, paymentMethod, notificationService, receiptPrinter);
-            ConsoleUI.printSuccess("Ride Booked Successfully!");
+            System.out.println("[OK] Ride Booked Successfully!");
 
         } catch (InputMismatchException e) {
-            ConsoleUI.printError("Invalid input! Numeric values expected.");
+            System.out.println("[ERROR] Invalid input! Numeric values expected.");
             scanner.nextLine(); // Clear buffer
         } catch (PassengerNotFoundException | InvalidDistanceException | InvalidRideException | PaymentFailedException e) {
-            ConsoleUI.printError("Booking Error: " + e.getMessage());
+            System.out.println("[ERROR] Booking Error: " + e.getMessage());
         } catch (IndexOutOfBoundsException e) {
-            ConsoleUI.printError(e.getMessage());
+            System.out.println("[ERROR] " + e.getMessage());
         }
     }
 
@@ -170,12 +184,12 @@ public class Main {
      * Displays total earnings and ride count inside a framed summary box.
      */
     private static void handleViewTotalEarnings(RideSharingSystem system) {
-        ConsoleUI.printSectionHeader("TOTAL SYSTEM EARNINGS");
+        System.out.println("\n+-- TOTAL SYSTEM EARNINGS ----------------------------------+");
         int count = system.getTotalRidesCount();
         double earnings = system.calculateTotalEarnings();
-        System.out.println(ConsoleUI.GREEN + "+--------------------------------------------------+" + ConsoleUI.RESET);
-        System.out.printf(ConsoleUI.GREEN + "|" + ConsoleUI.RESET + "  Total Completed Rides : %-24d" + ConsoleUI.GREEN + "|" + ConsoleUI.RESET + "%n", count);
-        System.out.printf(ConsoleUI.GREEN + "|" + ConsoleUI.RESET + "  Total Revenue Earned  : " + ConsoleUI.BOLD + "%-24s" + ConsoleUI.RESET + ConsoleUI.GREEN + "|" + ConsoleUI.RESET + "%n", String.format("%.2f BDT", earnings));
-        System.out.println(ConsoleUI.GREEN + "+--------------------------------------------------+" + ConsoleUI.RESET);
+        System.out.println("+--------------------------------------------------+");
+        System.out.printf("|  Total Completed Rides : %-24d|%n", count);
+        System.out.printf("|  Total Revenue Earned  : %-24s|%n", String.format("%.2f BDT", earnings));
+        System.out.println("+--------------------------------------------------+");
     }
 }

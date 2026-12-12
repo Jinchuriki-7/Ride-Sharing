@@ -7,7 +7,7 @@ public class CashPayment implements Payable {
         if (amount <= 0) {
             throw new PaymentFailedException("Cash payment amount must be greater than 0 BDT.");
         }
-        ConsoleUI.printSuccess(String.format("Cash payment of %.2f BDT received by driver.", amount));
+        System.out.printf("[OK] Cash payment of %.2f BDT received by driver.%n", amount);
         return true;
     }
 
